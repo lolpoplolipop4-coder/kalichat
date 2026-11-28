@@ -1,486 +1,1309 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090b">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 <title>KaliAI K-1</title>
+
 <style>
-:root{color-scheme:dark;--bg:#09090b;--side:#111113;--panel:#19191d;--yellow:#ffd32a;--text:#f5f5f5;--muted:#929297;--line:#ffffff18}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}body{height:100dvh;overflow:hidden}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}.app{height:100%;display:flex}.sidebar{width:260px;flex-shrink:0;background:var(--side);border-right:1px solid var(--line);padding:15px;display:flex;flex-direction:column;z-index:6}.brand{display:flex;align-items:center;gap:11px;padding:5px 5px 22px}.logo,.hero-logo{display:grid;place-items:center;background:linear-gradient(140deg,#ffe778,#eeb400);color:#171300;font-weight:1000}.logo{width:42px;height:42px;border-radius:13px;font-size:28px;box-shadow:0 5px 22px #ffd32a18}.brand-name{font-weight:950;letter-spacing:3px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px}.new-chat{background:var(--yellow);color:#171300;border:0;border-radius:12px;padding:12px;font-weight:850}.search{margin-top:13px;width:100%;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}.section{font-size:10px;color:#777;letter-spacing:2px;margin:22px 7px 9px}.chat-list{flex:1;overflow:auto;overscroll-behavior:contain}.chat-item{width:100%;padding:10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#bbb;text-align:left;margin:2px 0;display:flex;gap:9px}.chat-item.active{background:#292719;color:white;border-color:#ffd32a30}.chat-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.side-bottom{border-top:1px solid var(--line);padding-top:10px}.side-action{display:block;width:100%;padding:10px;text-align:left;border:0;background:transparent;color:#aaa;border-radius:9px}.side-action span{color:var(--yellow);margin-right:8px}.profile{display:flex;gap:10px;align-items:center;padding:12px 5px}.profile-icon{width:30px;height:30px;border-radius:10px;background:#302b18;color:var(--yellow);display:grid;place-items:center;font-weight:900}.profile small{display:block;color:var(--muted);font-size:10px}.main{flex:1;min-width:0;display:flex;flex-direction:column}.topbar{height:64px;flex-shrink:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px}.top-title{font-weight:850}.status{font-size:10px;color:var(--muted)}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#777;margin-right:6px}.status-dot.ready{background:#78dc83}.pill{font-size:10px;color:var(--yellow);border:1px solid #ffd32a40;padding:5px 9px;border-radius:30px}.icon-btn,.mobile-menu{background:transparent;color:#aaa;border:0;padding:9px}.mobile-menu{display:none}.content{flex:1;overflow:auto;overscroll-behavior:contain}.welcome{max-width:750px;margin:auto;text-align:center;padding:45px 20px}.hero-logo{width:70px;height:70px;border-radius:23px;margin:0 auto 22px;font-size:46px;box-shadow:0 12px 45px #ffd32a20;animation:float 5s ease-in-out infinite}.eyebrow{font-size:10px;color:var(--yellow);letter-spacing:4px;font-weight:900}h1{font-size:clamp(32px,5vw,47px);line-height:1.08;letter-spacing:-2px;margin:14px 0}h1 span{color:var(--yellow)}.welcome p{color:var(--muted);max-width:470px;margin:0 auto 28px;font-size:14px}.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;margin:auto}.suggestion{padding:14px;text-align:left;border-radius:14px;border:1px solid var(--line);background:#17171a;color:white;transition:transform .18s,border-color .18s}.suggestion:active{transform:scale(.985)}.suggestion b{display:block;font-size:12px}.suggestion small{display:block;color:var(--muted);margin-top:4px;font-size:11px}.suggestion i{float:right;color:var(--yellow);font-style:normal;font-size:19px}.messages{max-width:850px;margin:auto;padding:25px 22px;display:flex;flex-direction:column;gap:20px}.message{display:flex;gap:11px;animation:messageIn .22s ease-out both;contain:layout style}.message.user{flex-direction:row-reverse}.avatar{width:32px;height:32px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;font-weight:900}.assistant .avatar{background:linear-gradient(140deg,#ffe778,#eeb400);color:#171300}.user .avatar{background:#303035}.msg-body{max-width:min(720px,calc(100% - 43px));min-width:0}.msg-head{font-size:11px;color:var(--muted);margin-bottom:7px}.msg-head b{color:#ddd;margin-right:8px}.bubble{background:var(--panel);border:1px solid var(--line);border-radius:4px 15px 15px 15px;padding:12px 15px;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.55}.user .bubble{background:#2a271b;border-color:#ffd32a28;border-radius:15px 4px 15px 15px}.msg-actions{display:flex;gap:5px;margin-top:5px;opacity:.65}.user .msg-actions{justify-content:flex-end}.mini{border:0;background:transparent;color:#888;padding:4px 7px;font-size:11px}.composer-area{padding:12px 18px max(14px,env(safe-area-inset-bottom))}.composer{max-width:850px;margin:auto;background:#17171a;border:1px solid var(--line);border-radius:17px;padding:10px;transition:border-color .18s,box-shadow .18s}.composer:focus-within{border-color:#ffd32a70;box-shadow:0 0 0 3px #ffd32a0c}.composer.is-typing{border-color:#ffd32a90}textarea{display:block;width:100%;resize:none;max-height:140px;min-height:34px;background:transparent;border:0;outline:0;color:white;padding:5px 7px}textarea::placeholder{color:#777}.composer-tools{display:flex;align-items:center;justify-content:space-between}.tool{background:transparent;border:0;color:#999;padding:7px 9px;font-size:12px}.send{width:37px;height:37px;border:0;border-radius:11px;background:var(--yellow);color:#171300;font-weight:1000;font-size:20px;transition:transform .15s,opacity .15s}.send:active{transform:scale(.92)}.send:disabled{opacity:.35}.disclaimer{text-align:center;color:#666;font-size:10px;margin-top:9px}.load-panel{max-width:850px;margin:0 auto 10px;padding:0 22px}.load-card{background:#151518;border:1px solid var(--line);border-radius:12px;padding:11px 13px}.load-row{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#bbb;margin-bottom:8px}.progress{height:4px;background:#333;border-radius:8px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--yellow);transition:width .25s linear}.typing{display:flex;gap:5px;padding:7px 5px;align-items:center}.typing i{width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:dotBounce .85s infinite}.typing i:nth-child(2){animation-delay:.14s}.typing i:nth-child(3){animation-delay:.28s}.ai-working .avatar{animation:avatarPulse 1.6s ease-in-out infinite}.overlay{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}.overlay.open{display:flex}.modal{width:min(430px,100%);background:#18181b;border:1px solid var(--line);border-radius:18px;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{font-size:18px}.close{background:#29292d;color:white;border:0;border-radius:8px;padding:6px 11px}.setting{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.setting b{display:block;font-size:13px}.setting small{display:block;color:#888;font-size:11px}.modal-btn{width:100%;padding:11px;margin-top:10px;text-align:left;border-radius:10px;border:1px solid var(--line);background:#242428;color:white}.toast{position:fixed;bottom:100px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#29292d;border:1px solid var(--line);padding:10px 14px;border-radius:10px;z-index:30;font-size:12px;transition:opacity .18s,transform .18s}.toast.show{opacity:1;transform:translate(-50%,0)}
-.code-block{margin:12px 0;border:1px solid #ffffff20;border-radius:12px;overflow:hidden;background:#0d0d10;max-width:100%;white-space:normal}.code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;background:#222226;border-bottom:1px solid #ffffff14;color:#bcbcc2;font-size:11px}.code-language{font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#ffd32a}.code-copy{border:1px solid #ffffff20;border-radius:7px;background:#303036;color:#eee;padding:5px 9px;font-size:11px}.code-copy:active{transform:scale(.97)}.code-block pre{margin:0;padding:13px 14px;max-width:100%;overflow:auto;overscroll-behavior-x:contain;white-space:pre;font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.code-block pre code{font:inherit;white-space:pre}.inline-code{padding:2px 5px;border-radius:5px;background:#303036;color:#ffe27a;font: .92em ui-monospace,SFMono-Regular,Consolas,monospace;white-space:normal}.bubble:has(.code-block){white-space:normal}.bubble .code-block:first-child{margin-top:0}.bubble .code-block:last-child{margin-bottom:0}.hljs{background:transparent!important;padding:0!important}@keyframes messageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes float{50%{transform:translateY(-5px)}}@keyframes dotBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}@keyframes avatarPulse{50%{box-shadow:0 0 0 5px #ffd32a18}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}@media(max-width:700px){.sidebar{position:fixed;inset:0 auto 0 0;width:min(285px,85vw);transform:translateX(-105%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block}.topbar{padding:0 12px;height:58px}.welcome{padding:30px 14px}.hero-logo{width:60px;height:60px;font-size:39px}h1{font-size:34px}.suggestions{grid-template-columns:1fr}.messages{padding:18px 11px}.composer-area{padding:8px 10px max(12px,env(safe-area-inset-bottom))}.load-panel{padding:0 11px}}
+:root {
+  --bg: #090909;
+  --panel: #11110f;
+  --panel2: #191813;
+  --gold: #f5c542;
+  --gold2: #ffdf75;
+  --text: #f4f0e5;
+  --muted: #918d80;
+  --border: rgba(245,197,66,.16);
+}
 
-/* K-1 NEON STUDIO UI UPGRADE */
-:root{--bg:#08090d;--side:#0e1016;--panel:#151821;--yellow:#ffd43b;--muted:#9ba2b2;--line:#ffffff16;--glow:#ffd43b22}
-body{background:radial-gradient(ellipse at 70% -15%,#29220b 0,transparent 42%),var(--bg)}
-.sidebar{background:linear-gradient(180deg,#12151d,#0c0e13);border-right-color:#ffffff12;backdrop-filter:blur(18px)}
-.logo,.hero-logo{background:linear-gradient(145deg,#fff1a6 0%,#ffd43b 45%,#c88c00 100%);box-shadow:0 8px 34px #ffd43b30, inset 0 1px #fff9}
-.brand-name{letter-spacing:4px}.brand-sub{letter-spacing:2.5px}
-.new-chat{background:linear-gradient(135deg,#ffe98a,#ffc928);box-shadow:0 6px 24px #ffd43b1c;transition:transform .18s,filter .18s}
-.new-chat:hover,.suggestion:hover{filter:brightness(1.09);transform:translateY(-2px)}
-.search{background:#ffffff08;border-color:#ffffff12}.search:focus{border-color:#ffd43b80;box-shadow:0 0 0 3px #ffd43b12}
-.chat-item{transition:background .16s,border-color .16s}.chat-item:hover{background:#ffffff09}.chat-item.active{background:linear-gradient(100deg,#ffd43b18,#ffd43b08);border-color:#ffd43b40}
-.topbar{background:#090b10cc;backdrop-filter:blur(16px);border-bottom-color:#ffffff12}
-.pill{background:#ffd43b0c;box-shadow:inset 0 0 14px #ffd43b08}
-.welcome{padding-top:clamp(34px,8vh,78px)}.hero-logo{width:82px;height:82px;border-radius:26px;font-size:52px;animation:float 5s ease-in-out infinite,logoGlow 4s ease-in-out infinite}
-.eyebrow{letter-spacing:5px}.welcome p{line-height:1.75}
-.suggestion{background:linear-gradient(145deg,#1b1e28,#12151c);border-color:#ffffff15;box-shadow:0 8px 26px #0002;transition:transform .2s,border-color .2s,background .2s}.suggestion:hover{border-color:#ffd43b66;background:linear-gradient(145deg,#242536,#171a22)}
-.message{gap:13px}.avatar{box-shadow:0 4px 14px #0003}.assistant .avatar{box-shadow:0 4px 18px #ffd43b20}.bubble{background:linear-gradient(145deg,#191d27,#141720);border-color:#ffffff12;border-radius:5px 17px 17px 17px;padding:14px 16px;line-height:1.7}.user .bubble{background:linear-gradient(145deg,#302b1c,#211f1a);border-color:#ffd43b35}
-.composer-area{background:linear-gradient(0deg,#08090df5 70%,transparent);padding-top:18px}.composer{background:#141720;border-color:#ffffff1a;box-shadow:0 12px 40px #0005}.composer:focus-within{border-color:#ffd43b88;box-shadow:0 0 0 4px #ffd43b0c,0 12px 40px #0006}.send{background:linear-gradient(145deg,#ffe98a,#ffc928);box-shadow:0 4px 16px #ffd43b30}.send:not(:disabled):hover{transform:translateY(-2px)}
-.load-card{background:#151923;border-color:#ffd43b30;box-shadow:0 8px 30px #0003}.progress{height:5px;background:#ffffff13}.progress-fill{background:linear-gradient(90deg,#ffb800,#fff09b);box-shadow:0 0 12px #ffd43b80}
-.modal{background:linear-gradient(145deg,#1b1e28,#11141b);box-shadow:0 24px 80px #0009;border-color:#ffffff20}.modal-btn{transition:border-color .15s,background .15s}.modal-btn:hover{border-color:#ffd43b70;background:#ffd43b0b}
-.toast{backdrop-filter:blur(14px);box-shadow:0 8px 28px #0006}
-@keyframes logoGlow{50%{box-shadow:0 12px 48px #ffd43b45,inset 0 1px #fff9}}
-@media(max-width:700px){.sidebar{box-shadow:20px 0 60px #0009}.topbar{background:#090b10ed}.hero-logo{width:68px;height:68px;font-size:44px}.welcome{padding-top:35px}.suggestion{padding:16px}.bubble{padding:12px 14px}}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  overflow: hidden;
+}
 
-#startupGate{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 20%,#29220b 0,transparent 48%),#08090d;display:flex;align-items:center;justify-content:center;padding:24px}
-#startupGate[hidden]{display:none}
-.startup-card{width:min(440px,100%);text-align:center;background:linear-gradient(145deg,#191d27,#10131a);border:1px solid #ffd43b35;border-radius:22px;padding:28px 22px;box-shadow:0 24px 90px #0009}
-.startup-logo{width:72px;height:72px;margin:0 auto 18px;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1a6,#ffd43b 55%,#c88c00);color:#171300;font-size:46px;font-weight:1000;box-shadow:0 8px 34px #ffd43b30}
-.startup-title{font-size:23px;font-weight:900;margin:0 0 8px}.startup-title span{color:#ffd43b}
-.startup-text{color:#aeb3c0;font-size:13px;line-height:1.6;margin:0 auto 20px;max-width:340px}
-.startup-progress{height:7px;background:#ffffff16;border-radius:20px;overflow:hidden;margin:16px 0 9px}
-.startup-progress>div{height:100%;width:0;background:linear-gradient(90deg,#ffb800,#fff09b);transition:width .25s}
-#startupStatus{font-size:12px;color:#c5c8d0;min-height:18px}
-#startupPercent{font-size:12px;color:#ffd43b;font-weight:800}
-#startupError{display:none;color:#ffb4a9;font-size:12px;line-height:1.5;margin:12px 0}
-#startupRetry{display:none;background:linear-gradient(135deg,#ffe98a,#ffc928);color:#171300;border:0;border-radius:11px;padding:11px 20px;font-weight:900;margin-top:8px}
+/* Фоновая анимация */
+.background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(245,197,66,.09), transparent 38%),
+    radial-gradient(ellipse at 85% 80%, rgba(245,150,20,.07), transparent 35%),
+    #090909;
+}
 
+.glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .14;
+  background: #e8ad22;
+  animation: floatGlow 14s ease-in-out infinite alternate;
+}
+
+.glow.one { top: -180px; left: -100px; }
+.glow.two {
+  right: -180px;
+  bottom: -180px;
+  animation-delay: -7s;
+}
+
+@keyframes floatGlow {
+  from { transform: translate(0,0) scale(.8); }
+  to { transform: translate(100px,80px) scale(1.3); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 12px rgba(245,197,66,.12); }
+  50% { box-shadow: 0 0 28px rgba(245,197,66,.35); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes dots {
+  0%,80%,100% { transform: scale(.5); opacity: .4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Основная оболочка */
+.app {
+  display: flex;
+  height: 100dvh;
+  width: 100%;
+}
+
+/* Боковая панель */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: rgba(12,12,11,.88);
+  border-right: 1px solid var(--border);
+  padding: 22px 15px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(20px);
+  transition: transform .3s ease;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 7px 25px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: #111;
+  font-size: 25px;
+  font-weight: 900;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#ffe58b,#d99b14);
+  box-shadow: 0 0 25px rgba(245,197,66,.22);
+}
+
+.logo-name {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo-name span { color: var(--gold); }
+
+.new-chat {
+  border: 1px solid rgba(245,197,66,.35);
+  background: linear-gradient(110deg,rgba(245,197,66,.16),rgba(245,197,66,.04));
+  color: var(--gold2);
+  padding: 13px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.new-chat:hover {
+  background: rgba(245,197,66,.22);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 25px rgba(245,197,66,.1);
+}
+
+.side-label {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 26px 8px 12px;
+}
+
+.history {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.history-item {
+  padding: 11px 12px;
+  border-radius: 9px;
+  color: #c6c0b1;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: .2s;
+}
+
+.history-item:hover,
+.history-item.active {
+  background: rgba(245,197,66,.09);
+  color: var(--gold2);
+}
+
+.side-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.profile-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#f8d66f,#bd8210);
+  color: #17120a;
+  font-weight: 900;
+}
+
+/* Центральная область */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.topbar {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,10,9,.55);
+  backdrop-filter: blur(15px);
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.model-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.model-status {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #d7a928;
+  border-radius: 50%;
+  margin-right: 5px;
+  box-shadow: 0 0 9px #d7a928;
+}
+
+.top-actions {
+  display: flex;
+  gap: 9px;
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  color: var(--gold2);
+  background: rgba(245,197,66,.05);
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 17px;
+  transition: .2s;
+}
+
+.icon-btn:hover {
+  background: rgba(245,197,66,.18);
+  transform: translateY(-2px);
+}
+
+/* Чат */
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 18px 20px;
+  scroll-behavior: smooth;
+}
+
+.messages {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.welcome {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: fadeUp .8s ease both;
+}
+
+.welcome-symbol {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#ffe58b,#c78d16);
+  color: #17120a;
+  font-size: 46px;
+  font-weight: 900;
+  box-shadow: 0 0 55px rgba(245,197,66,.19);
+  animation: pulse 3s infinite;
+}
+
+.welcome h1 {
+  font-size: clamp(27px,5vw,42px);
+  margin-top: 25px;
+  letter-spacing: -1px;
+}
+
+.welcome h1 span { color: var(--gold); }
+
+.welcome p {
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  width: min(100%,570px);
+  margin-top: 30px;
+}
+
+.suggestion {
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px;
+  background: rgba(255,255,255,.025);
+  color: #d9d2c2;
+  cursor: pointer;
+  transition: .25s;
+  font-size: 13px;
+}
+
+.suggestion:hover {
+  border-color: rgba(245,197,66,.55);
+  background: rgba(245,197,66,.07);
+  transform: translateY(-3px);
+}
+
+.suggestion b {
+  display: block;
+  color: var(--gold2);
+  margin-bottom: 6px;
+}
+
+/* Сообщения */
+.message {
+  display: flex;
+  gap: 12px;
+  margin: 22px 0;
+  animation: fadeUp .35s ease both;
+}
+
+.message.user { flex-direction: row-reverse; }
+
+.message-avatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.message.assistant .message-avatar {
+  background: linear-gradient(135deg,#ffe58b,#c78d16);
+  color: #17120a;
+}
+
+.message.user .message-avatar {
+  background: #292820;
+  color: var(--gold2);
+}
+
+.message-content {
+  max-width: min(78%,680px);
+  min-width: 0;
+}
+
+.message-name {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.message.user .message-name { text-align: right; }
+
+.bubble {
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px 15px 15px 15px;
+  background: rgba(255,255,255,.035);
+  color: #eee9dc;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message.user .bubble {
+  background: rgba(245,197,66,.09);
+  border-color: rgba(245,197,66,.2);
+  border-radius: 15px 4px 15px 15px;
+}
+
+.typing {
+  display: flex;
+  gap: 5px;
+  padding: 14px;
+}
+
+.typing span {
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: dots 1.2s infinite;
+}
+
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+
+/* Поле ввода */
+.composer-wrap {
+  padding: 12px 18px 18px;
+  background: linear-gradient(transparent,rgba(9,9,9,.96) 25%);
+}
+
+.composer {
+  max-width: 850px;
+  margin: auto;
+  border: 1px solid rgba(245,197,66,.24);
+  border-radius: 17px;
+  background: rgba(20,19,16,.94);
+  padding: 12px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.25);
+  transition: .25s;
+}
+
+.composer:focus-within {
+  border-color: rgba(245,197,66,.65);
+  box-shadow: 0 0 25px rgba(245,197,66,.07);
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 48px;
+  max-height: 150px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  padding: 7px;
+}
+
+.composer textarea::placeholder { color: #777267; }
+
+.composer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.composer-hint {
+  color: #777267;
+  font-size: 10px;
+  padding-left: 7px;
+}
+
+.send-btn {
+  width: 43px;
+  height: 43px;
+  border: none;
+  border-radius: 12px;
+  color: #17120a;
+  background: linear-gradient(135deg,#ffe58b,#d69b1c);
+  font-size: 20px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.send-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px rgba(245,197,66,.25);
+}
+
+.send-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Экран регистрации и загрузки */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(4,4,4,.86);
+  backdrop-filter: blur(18px);
+}
+
+.modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 27px;
+  border: 1px solid rgba(245,197,66,.3);
+  border-radius: 23px;
+  background: linear-gradient(145deg,#191811,#0e0e0d);
+  box-shadow: 0 25px 100px rgba(0,0,0,.65);
+  animation: fadeUp .5s ease both;
+}
+
+.modal-logo {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: linear-gradient(135deg,#ffe58b,#c78d16);
+  color: #17120a;
+  font-size: 33px;
+  font-weight: 900;
+  box-shadow: 0 0 30px rgba(245,197,66,.2);
+}
+
+.modal h2 {
+  text-align: center;
+  font-size: 24px;
+}
+
+.modal-subtitle {
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 9px 0 22px;
+}
+
+.field-label {
+  display: block;
+  color: #c9c1ae;
+  font-size: 12px;
+  margin: 15px 0 7px;
+}
+
+.field {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  outline: none;
+  color: white;
+  background: #0c0c0b;
+  font-size: 14px;
+}
+
+.field:focus { border-color: var(--gold); }
+
+select.field option {
+  background: #15140f;
+}
+
+.primary-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#ffe58b,#d69b1c);
+  color: #17120a;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 25px rgba(245,197,66,.2);
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  margin: 18px 0 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #29271f;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#c78d16,#ffe58b,#c78d16);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+  transition: width .3s;
+}
+
+.progress-text {
+  color: var(--gold2);
+  text-align: center;
+  font-size: 12px;
+}
+
+.loading-spinner {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 17px;
+  border: 3px solid rgba(245,197,66,.15);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+.error-text {
+  color: #ff9a84;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.hidden { display: none !important; }
+
+@media(max-width:700px) {
+  .sidebar {
+    position: fixed;
+    z-index: 10;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-105%);
+    box-shadow: 15px 0 50px rgba(0,0,0,.4);
+  }
+
+  .sidebar.open { transform: translateX(0); }
+  .topbar { padding: 0 13px; }
+  .chat-area { padding: 18px 12px; }
+  .composer-wrap { padding: 8px 10px 12px; }
+  .message-content { max-width: 84%; }
+  .suggestions { grid-template-columns: 1fr; }
+  .welcome { min-height: 50vh; }
+  .welcome-symbol { width: 70px; height: 70px; }
+  .modal { padding: 22px; }
+}
 </style>
 </head>
+
 <body>
-<div id="startupGate" role="status" aria-live="polite">
- <div class="startup-card">
-  <div class="startup-logo">K</div>
-  <div class="eyebrow">KALIAI · LOCAL AI</div>
-  <h2 class="startup-title">Подготовка <span>K-1</span></h2>
-  <p class="startup-text">Перед открытием чата необходимо загрузить модель. При повторном посещении браузер попробует использовать сохранённые файлы.</p>
-  <div class="startup-progress"><div id="startupFill"></div></div>
-  <div style="display:flex;justify-content:space-between;gap:12px"><span id="startupStatus">Подключение...</span><span id="startupPercent">0%</span></div>
-  <div id="startupError"></div>
-  <button id="startupRetry" type="button">Повторить загрузку</button>
- </div>
+<div class="background">
+  <div class="glow one"></div>
+  <div class="glow two"></div>
 </div>
+
 <div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="logo">K</div><div><div class="brand-name">KALIAI</div><div class="brand-sub">K-1 · AI ASSISTANT</div></div></div>
- <button class="new-chat" id="newChat">＋ Новый чат</button>
- <input class="search" id="search" placeholder="Поиск по чатам..." autocomplete="off">
- <div class="section">ИСТОРИЯ</div><div class="chat-list" id="chatList"></div>
- <div class="side-bottom">
-  <button class="side-action" id="settingsBtn"><span>⚙</span> Настройки</button>
-  <button class="side-action" id="exportBtn"><span>⇩</span> Экспорт чатов</button>
-  <button class="side-action" id="clearBtn"><span>⌫</span> Очистить историю</button>
-  <div class="profile"><div class="profile-icon">K</div><div><b>Пользователь</b><small>Локальный профиль</small></div></div>
- </div>
-</aside>
-<main class="main">
- <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menu">☰</button><div><div class="top-title">K-1 <span style="color:var(--yellow)">✦</span></div><div class="status"><span class="status-dot" id="statusDot"></span><span id="statusText">Модель не загружена</span></div></div></div><div><span class="pill">WASM CPU · WORKER</span><button class="icon-btn" id="topSettings" aria-label="Настройки">⚙</button></div></header>
- <section class="content" id="content">
-  <div class="welcome" id="welcome"><div class="hero-logo">K</div><div class="eyebrow">WELCOME TO KALIAI</div><h1>Твой разумный<br><span>цифровой помощник.</span></h1><p>Я K-1 — универсальный помощник KaliAI. Задавай вопросы, изучай новое и создавай проекты.</p><div class="suggestions">
-   <button class="suggestion" data-prompt="Объясни, как работает искусственный интеллект."><i>✧</i><b>Объяснить сложное</b><small>Простыми словами</small></button>
-   <button class="suggestion" data-prompt="Придумай интересный проект на Python."><i>⌘</i><b>Программирование</b><small>Идеи и помощь с кодом</small></button>
-   <button class="suggestion" data-prompt="Составь план изучения нового навыка на неделю."><i>▤</i><b>Составить план</b><small>Цели и задачи</small></button>
-   <button class="suggestion" data-prompt="Расскажи интересный факт о космосе."><i>☼</i><b>Узнать новое</b><small>Факты и открытия</small></button>
-  </div></div>
-  <div class="messages" id="messages" hidden></div>
- </section>
- <div class="load-panel" id="loadPanel" hidden><div class="load-card"><div class="load-row"><span id="loadLabel">Подготовка модели...</span><span id="loadPercent">0%</span></div><div class="progress"><div class="progress-fill" id="progressFill"></div></div></div></div>
- <footer class="composer-area"><div class="composer" id="composer"><textarea id="prompt" rows="1" placeholder="Напиши сообщение для K-1..." aria-label="Сообщение"></textarea><div class="composer-tools"><div><button class="tool" id="attachBtn">＋ Текстовый файл</button><input type="file" id="fileInput" accept=".txt,.md,.csv,.json" hidden><span id="typingHint" style="font-size:10px;color:#777">Enter — отправить · Shift+Enter — перенос</span></div><button class="send" id="send" disabled aria-label="Отправить">↑</button></div></div><div class="disclaimer">KaliAI K-1 · Локальная модель · Первый запуск: загрузка модели (~0,5 ГБ) · ответы генерируются локально</div></footer>
-</main></div>
-<div class="overlay" id="overlay"><div class="modal"><div class="modal-head"><h2>Настройки KaliAI</h2><button class="close" data-close>×</button></div><div class="setting"><div><b>K-1</b><small id="modelSetting">Не загружена</small></div><span class="pill">K-1</span></div><div class="setting"><div><b>Движок</b><small>ONNX Runtime · WASM CPU в отдельном потоке</small></div><span id="engineIcon">CPU</span></div><button class="modal-btn" id="loadModelBtn">▶ Загрузить / проверить модель</button><button class="modal-btn" id="downloadChatBtn">⇩ Скачать текущий чат</button><button class="modal-btn" id="closeSettingsBtn">Закрыть настройки</button><p style="color:#888;font-size:11px;line-height:1.5">Модель загружается с Hugging Face и кэшируется браузером. Модель работает локально на процессоре в отдельном Web Worker. Это снижает зависания интерфейса, но не делает маленькую модель умнее и не гарантирует высокую скорость.</p></div></div>
-<div class="toast" id="toast" role="status"></div>
-<script type="module">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">K</div>
+      <div class="logo-name">KALI<span>AI</span></div>
+    </div>
+
+    <button class="new-chat" id="newChat">＋ Новый чат</button>
+
+    <div class="side-label">История чатов</div>
+    <div class="history" id="history"></div>
+
+    <div class="side-bottom">
+      <div class="profile-mini">
+        <div class="avatar" id="avatar">K</div>
+        <div>
+          <div id="profileName">Пользователь</div>
+          <div style="font-size:10px;margin-top:3px">KaliAI K-1</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-btn" id="menuBtn">☰</button>
+        <div>
+          <div class="model-title">KaliAI K-1</div>
+          <div class="model-status" id="status">
+            <span class="status-dot"></span>Ожидание запуска
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="downloadChat" title="Скачать чат">↓</button>
+        <button class="icon-btn" id="clearChat" title="Очистить чат">⌫</button>
+      </div>
+    </header>
+
+    <section class="chat-area" id="chatArea">
+      <div class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <div class="welcome-symbol">K</div>
+          <h1>Привет, я <span>K-1</span></h1>
+          <p>Твой персональный искусственный интеллект.<br>
+          Готов помогать, объяснять и создавать.</p>
+
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Расскажи, что ты умеешь">
+              <b>✦ Возможности</b>
+              Что ты умеешь?
+            </button>
+            <button class="suggestion" data-prompt="Помоги написать программу на Python">
+              <b>⌘ Программирование</b>
+              Помоги написать программу
+            </button>
+            <button class="suggestion" data-prompt="Объясни сложную тему простыми словами">
+              <b>◈ Обучение</b>
+              Объясни сложную тему
+            </button>
+            <button class="suggestion" data-prompt="Предложи интересную идею для проекта">
+              <b>✧ Идеи</b>
+              Придумай проект
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="prompt" placeholder="Напиши сообщение K-1..." rows="1"></textarea>
+        <div class="composer-bottom">
+          <div class="composer-hint">K-1 может ошибаться — проверяй важные ответы</div>
+          <button class="send-btn" id="sendBtn" title="Отправить">↑</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Регистрация -->
+<div class="overlay" id="registerOverlay">
+  <div class="modal">
+    <div class="modal-logo">K</div>
+    <h2>Добро пожаловать</h2>
+    <p class="modal-subtitle">
+      Настрой свой профиль KaliAI K-1.<br>
+      Данные профиля хранятся в этом браузере.
+    </p>
+
+    <label class="field-label" for="userName">Как тебя называть?</label>
+    <input class="field" id="userName" maxlength="24" placeholder="Твоё имя">
+
+    <label class="field-label" for="userAge">Возрастная группа</label>
+    <select class="field" id="userAge">
+      <option value="до 12">До 12 лет</option>
+      <option value="13–17" selected>13–17 лет</option>
+      <option value="18–24">18–24 года</option>
+      <option value="25+">25 лет и старше</option>
+    </select>
+
+    <label class="field-label" for="modelChoice">Выбери модель</label>
+    <select class="field" id="modelChoice">
+      <option value="qwen3">Qwen3-4B — мощная, около 3 ГБ</option>
+      <option value="qwen25">Qwen2.5-0.5B — облегчённая</option>
+    </select>
+
+    <button class="primary-btn" id="startBtn">Создать профиль и запустить K-1</button>
+    <div class="error-text" id="registerError"></div>
+  </div>
+</div>
+
+<!-- Загрузка модели -->
+<div class="overlay hidden" id="loadingOverlay">
+  <div class="modal">
+    <div class="loading-spinner"></div>
+    <h2 id="loadingTitle">Запускаем K-1</h2>
+    <p class="modal-subtitle" id="loadingDescription">
+      Подключаем модель и загружаем необходимые файлы.
+      Не закрывай страницу во время загрузки.
+    </p>
+
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-text" id="progressText">Подготовка...</div>
+    <div class="error-text" id="loadingError"></div>
+  </div>
+</div>
+
+<script>
 const $ = id => document.getElementById(id);
-const STORAGE_KEY = "kaliai_k1_cpu_chats_v2";
-const LEGACY_KEYS = ["kaliai_k1_real_chats_v1", "k1_chats"];
-const TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
-const MODEL_ID = "onnx-community/Qwen2.5-0.5B-Instruct";
-const SYSTEM_PROMPT = `Ты — K-1, искусственный интеллект проекта KaliAI.
 
-ЯЗЫК: По умолчанию отвечай на русском языке. Если последнее сообщение пользователя написано на русском или содержит просьбу говорить по-русски, отвечай только по-русски. Не переключайся на английский без прямой просьбы пользователя.
+const PROFILE_KEY = "kaliai_k1_profile_v1";
+const CHATS_KEY = "kaliai_k1_chats_v1";
 
-КОНТЕКСТ: Внимательно учитывай всю переданную историю беседы. Короткие сообщения вроде «да», «нет», «а как?» относятся к предыдущим репликам. Не начинай разговор заново без причины. Не повторяй приветствие в каждом ответе.
+let profile = null;
+let chats = [];
+let currentChatId = null;
+let worker = null;
+let modelReady = false;
+let generating = false;
+let currentAssistantBubble = null;
 
-ЛИЧНОСТЬ: Ты — K-1. Если спрашивают, кто ты, отвечай, что ты ИИ-помощник KaliAI по имени K-1. Не выдумывай расшифровку названия K-1, устройство модели, свои возможности или факты о себе.
+function makeId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
 
-ПОМОЩЬ: Помогай с обычными вопросами, обучением, объяснениями, программированием, идеями и текстами. Не отказывайся от безопасных обычных просьб. Если задача большая, начни с полезного первого шага и объясни ограничения.
-
-ТОЧНОСТЬ: Не выдумывай источники, результаты поиска, выполненные действия и неизвестные факты. Если не уверен — прямо скажи об этом. Исправляй ошибки спокойно и аргументированно.
-
-КОД: Если просят написать код, предоставляй рабочий пример в блоке кода с указанием языка. Если просят сайт, начни с HTML/CSS/JavaScript и не проси переформулировать запрос на английском.
-
-СТИЛЬ: Отвечай естественно, дружелюбно и по делу. Сначала отвечай на вопрос, затем добавляй пояснения. Не используй шаблонные фразы без необходимости.`;
-
-// Не используем WebGPU: вычисления идут через ONNX Runtime WebAssembly на CPU.
-// Настройки Transformers.js задаются после динамического импорта библиотеки.
-
-let chats = loadSavedChats();
-let currentId = null;
-let generator = null;
-let generatorPromise = null;
-let modelWorker = null;
-let workerReadyResolve = null;
-let workerReadyReject = null;
-let generationResolve = null;
-let generationReject = null;
-let generationStream = null;
-let busy = false;
-let attachedText = "";
-let attachedName = "";
-let toastTimer = null;
-
-function loadSavedChats(){
-  for (const key of [STORAGE_KEY, ...LEGACY_KEYS]) {
-    try {
-      const raw = localStorage.getItem(key);
-      if (!raw) continue;
-      const value = JSON.parse(raw);
-      if (!Array.isArray(value) || !value.length) continue;
-      return value.map(c => ({
-        id: c.id || makeId(),
-        title: typeof c.title === "string" ? c.title : "Старый чат",
-        updated: c.updated || Date.now(),
-        messages: Array.isArray(c.messages) ? c.messages.map(m => ({
-          role: m.role === "assistant" ? "assistant" : "user",
-          text: typeof m.text === "string" ? m.text : (typeof m.content === "string" ? m.content : ""),
-          time: m.time || Date.now()
-        })).filter(m => m.text) : []
-      }));
-    } catch { /* проверяем следующий ключ */ }
+function saveChats() {
+  try {
+    localStorage.setItem(CHATS_KEY, JSON.stringify(chats));
+  } catch (e) {
+    console.warn("Не удалось сохранить историю:", e);
   }
-  return [];
 }
-function saveChats(){
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(chats)); }
-  catch { showToast("Не удалось сохранить историю: память браузера заполнена"); }
+
+function saveProfile() {
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+  } catch (e) {
+    console.warn("Не удалось сохранить профиль:", e);
+  }
 }
-function makeId(){ return (crypto.randomUUID ? crypto.randomUUID() : Date.now()+"_"+Math.random().toString(36).slice(2)); }
-function activeChat(){ return chats.find(c => c.id === currentId) || null; }
-function showToast(text){
-  const el = $("toast"); el.textContent = text; el.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+
+function loadChats() {
+  try {
+    chats = JSON.parse(localStorage.getItem(CHATS_KEY) || "[]");
+    if (!Array.isArray(chats)) chats = [];
+  } catch {
+    chats = [];
+  }
 }
-function setStatus(text, ready=false){
-  $("statusText").textContent = text;
-  $("statusDot").classList.toggle("ready", ready);
-  $("modelSetting").textContent = ready ? "Загружена и готова" : (generatorPromise ? "Загрузка..." : "Не загружена");
+
+function createChat() {
+  const chat = {
+    id: makeId(),
+    title: "Новый чат",
+    messages: [],
+    createdAt: Date.now()
+  };
+
+  chats.unshift(chat);
+  currentChatId = chat.id;
+  saveChats();
+  renderHistory();
+  renderMessages();
 }
-function createChat(){
-  const c = {id:makeId(), title:"Новый чат", messages:[], updated:Date.now()};
-  chats.unshift(c); currentId = c.id; saveChats(); renderAll(); closeSidebar(); $("prompt").focus();
+
+function currentChat() {
+  return chats.find(c => c.id === currentChatId);
 }
-function renderChatList(){
-  const list = $("chatList"); list.replaceChildren();
-  const q = $("search").value.trim().toLowerCase();
-  chats.filter(c => !q || c.title.toLowerCase().includes(q)).forEach(c => {
-    const b = document.createElement("button"); b.className = "chat-item" + (c.id === currentId ? " active" : "");
-    const icon = document.createElement("span"); icon.textContent = "▤";
-    const name = document.createElement("span"); name.className="chat-name"; name.textContent=c.title;
-    b.append(icon,name); b.onclick=()=>openChat(c.id); list.append(b);
+
+function renderHistory() {
+  const history = $("history");
+  history.innerHTML = "";
+
+  chats.forEach(chat => {
+    const item = document.createElement("div");
+    item.className = "history-item" +
+      (chat.id === currentChatId ? " active" : "");
+    item.textContent = chat.title || "Новый чат";
+    item.title = chat.title || "Новый чат";
+
+    item.onclick = () => {
+      currentChatId = chat.id;
+      renderHistory();
+      renderMessages();
+      $("sidebar").classList.remove("open");
+    };
+
+    history.appendChild(item);
   });
 }
-async function copyText(value){
-  if(navigator.clipboard && window.isSecureContext){
-    try{ await navigator.clipboard.writeText(value); return; }catch{}
+
+function addMessage(role, text) {
+  const chat = currentChat();
+  if (!chat) return;
+
+  chat.messages.push({ role, content: text });
+
+  if (role === "user" && chat.messages.length === 1) {
+    chat.title = text.slice(0, 35) || "Новый чат";
   }
-  const field=document.createElement("textarea");
-  field.value=value; field.setAttribute("readonly","");
-  field.style.position="fixed"; field.style.opacity="0"; field.style.pointerEvents="none";
-  document.body.append(field); field.select();
-  const ok=document.execCommand("copy"); field.remove();
-  if(!ok) throw new Error("Копирование недоступно");
+
+  saveChats();
+  renderHistory();
+  renderMessages();
 }
-function appendTextWithInlineCode(parent,text){
-  const re=/`([^`\n]+)`/g; let last=0,match;
-  while((match=re.exec(text))){
-    if(match.index>last) parent.append(document.createTextNode(text.slice(last,match.index)));
-    const code=document.createElement("code"); code.className="inline-code"; code.textContent=match[1]; parent.append(code);
-    last=re.lastIndex;
+
+function renderMessages() {
+  const root = $("messages");
+  root.innerHTML = "";
+
+  const chat = currentChat();
+
+  if (!chat || chat.messages.length === 0) {
+    const welcome = document.createElement("div");
+    welcome.className = "welcome";
+    welcome.innerHTML = `
+      <div class="welcome-symbol">K</div>
+      <h1>Привет, я <span>K-1</span></h1>
+      <p>Твой персональный искусственный интеллект.<br>
+      Готов помогать, объяснять и создавать.</p>
+      <div class="suggestions">
+        <button class="suggestion" data-prompt="Расскажи, что ты умеешь">
+          <b>✦ Возможности</b>Что ты умеешь?
+        </button>
+        <button class="suggestion" data-prompt="Помоги написать программу на Python">
+          <b>⌘ Программирование</b>Помоги написать программу
+        </button>
+        <button class="suggestion" data-prompt="Объясни сложную тему простыми словами">
+          <b>◈ Обучение</b>Объясни сложную тему
+        </button>
+        <button class="suggestion" data-prompt="Предложи интересную идею для проекта">
+          <b>✧ Идеи</b>Придумай проект
+        </button>
+      </div>
+    `;
+    root.appendChild(welcome);
+    return;
   }
-  if(last<text.length) parent.append(document.createTextNode(text.slice(last)));
+
+  chat.messages.forEach(msg => {
+    const row = document.createElement("div");
+    row.className = "message " + msg.role;
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.textContent = msg.role === "user" ? "Я" : "K";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const name = document.createElement("div");
+    name.className = "message-name";
+    name.textContent = msg.role === "user" ? profile.name : "K-1";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = msg.content;
+
+    content.append(name, bubble);
+    row.append(avatar, content);
+    root.appendChild(row);
+  });
+
+  $("chatArea").scrollTop = $("chatArea").scrollHeight;
 }
-function renderRichText(container,text,streaming=false){
-  container.replaceChildren();
-  let cursor=0;
-  while(cursor<text.length){
-    const open=text.indexOf("```",cursor);
-    if(open<0){ appendTextWithInlineCode(container,text.slice(cursor)); break; }
-    appendTextWithInlineCode(container,text.slice(cursor,open));
-    const lineEnd=text.indexOf("\n",open+3);
-    if(lineEnd<0){ appendTextWithInlineCode(container,text.slice(open)); break; }
-    const language=(text.slice(open+3,lineEnd).trim().split(/\s+/)[0]||"").toLowerCase();
-    const codeStart=lineEnd+1;
-    const close=text.indexOf("```",codeStart);
-    const complete=close>=0;
-    const codeText=text.slice(codeStart,complete?close:text.length);
-    const block=document.createElement("div"); block.className="code-block";
-    const header=document.createElement("div"); header.className="code-head";
-    const label=document.createElement("span"); label.className="code-language"; label.textContent=language||"Код";
-    const copy=document.createElement("button"); copy.className="code-copy"; copy.type="button"; copy.textContent="Копировать";
-    copy.addEventListener("click",async()=>{
-      try{await copyText(codeText);copy.textContent="Скопировано ✓";showToast("Код скопирован");}
-      catch{showToast("Не удалось скопировать код");}
-      setTimeout(()=>{if(copy.isConnected)copy.textContent="Копировать";},1500);
-    });
-    header.append(label,copy);
-    const pre=document.createElement("pre"); const code=document.createElement("code");
-    if(language) code.className="language-"+language;
-    if(window.hljs && complete && language && window.hljs.getLanguage(language)){
-      code.innerHTML=window.hljs.highlight(codeText,{language,ignoreIllegals:true}).value;
-    }else{
-      code.textContent=codeText;
-    }
-    pre.append(code); block.append(header,pre); container.append(block);
-    if(!complete){ cursor=text.length; break; }
-    cursor=close+3;
-    if(cursor<text.length && text[cursor]==="\n") cursor++;
-  }
-  if(text.length===0) container.textContent="";
+
+function addTyping() {
+  const row = document.createElement("div");
+  row.className = "message assistant";
+  row.id = "typingIndicator";
+
+  const avatar = document.createElement("div");
+  avatar.className = "message-avatar";
+  avatar.textContent = "K";
+
+  const content = document.createElement("div");
+  content.className = "message-content";
+
+  const name = document.createElement("div");
+  name.className = "message-name";
+  name.textContent = "K-1";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble typing";
+  bubble.innerHTML = "<span></span><span></span><span></span>";
+
+  content.append(name, bubble);
+  row.append(avatar, content);
+  $("messages").appendChild(row);
+  $("chatArea").scrollTop = $("chatArea").scrollHeight;
 }
-function renderOneMessage(m){
-  const row = document.createElement("article"); row.className="message "+(m.role === "user" ? "user" : "assistant");
-  const av = document.createElement("div"); av.className="avatar"; av.textContent=m.role === "user" ? "Я" : "K";
-  const body = document.createElement("div"); body.className="msg-body";
-  const head = document.createElement("div"); head.className="msg-head";
-  const strong=document.createElement("b"); strong.textContent=m.role === "user" ? "Вы" : "K-1"; head.append(strong, document.createTextNode(m.time ? " · "+new Date(m.time).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}) : ""));
-  const bubble=document.createElement("div"); bubble.className="bubble"; renderRichText(bubble,m.text);
-  const actions=document.createElement("div"); actions.className="msg-actions";
-  const copy=document.createElement("button"); copy.className="mini"; copy.textContent="Копировать"; copy.onclick=async()=>{try{await copyText(m.text);showToast("Скопировано")}catch{showToast("Копирование недоступно")}};
-  actions.append(copy); body.append(head,bubble,actions); row.append(av,body); return row;
+
+function removeTyping() {
+  $("typingIndicator")?.remove();
 }
-function renderMessages(){
-  const c=activeChat(), box=$("messages"); box.replaceChildren();
-  if(!c || !c.messages.length){ $("welcome").hidden=false; box.hidden=true; return; }
-  $("welcome").hidden=true; box.hidden=false;
-  c.messages.forEach(m=>box.append(renderOneMessage(m)));
-  scrollToBottom();
+
+function setStatus(text) {
+  $("status").innerHTML =
+    '<span class="status-dot"></span>' + text;
 }
-function renderAll(){ renderChatList(); renderMessages(); }
-function openChat(id){ currentId=id; renderAll(); closeSidebar(); }
-function appendMessage(role,text){
-  const c=activeChat(); if(!c) return null;
-  const m={role,text,time:Date.now()}; c.messages.push(m); c.updated=Date.now();
-  if(role === "user" && c.title === "Новый чат") c.title=text.replace(/\s+/g," ").slice(0,36) || "Новый чат";
-  $("welcome").hidden=true; $("messages").hidden=false;
-  const node=renderOneMessage(m); $("messages").append(node); saveChats(); renderChatList(); scrollToBottom();
-  return {message:m,node,bubble:node.querySelector(".bubble")};
+
+function setProgress(percent, text) {
+  $("progressBar").style.width =
+    Math.max(0, Math.min(100, percent || 0)) + "%";
+  $("progressText").textContent = text || "Загрузка...";
 }
-function scrollToBottom(){ requestAnimationFrame(()=>{const el=$("content"); el.scrollTop=el.scrollHeight;}); }
-function showTyping(){
-  $("welcome").hidden=true; $("messages").hidden=false;
-  const row=document.createElement("article"); row.className="message assistant ai-working";
-  const av=document.createElement("div"); av.className="avatar"; av.textContent="K";
-  const body=document.createElement("div"); body.className="msg-body";
-  const head=document.createElement("div"); head.className="msg-head"; const b=document.createElement("b"); b.textContent="K-1"; head.append(b,document.createTextNode(" печатает..."));
-  const bubble=document.createElement("div"); bubble.className="bubble"; bubble.innerHTML='<div class="typing" aria-label="K-1 печатает"><i></i><i></i><i></i></div>';
-  body.append(head,bubble); row.append(av,body); $("messages").append(row); scrollToBottom(); return {row,bubble,head};
-}
-function updateLoadProgress(data){
-  const panel=$("loadPanel"); panel.hidden=false;
-  let pct=0, label="Загрузка модели K-1...";
-  if(data && data.status) label=({initiate:"Подключение к модели...",download:"Скачивание модели...",progress:"Скачивание модели...",done:"Файл загружен",ready:"Подготовка модели..."})[data.status] || data.status;
-  if(data && Number.isFinite(data.loaded) && Number.isFinite(data.total) && data.total>0) pct=Math.round(data.loaded/data.total*100);
-  if(data && data.status === "done") pct=100;
-  $("loadLabel").textContent=label; $("loadPercent").textContent=pct+"%"; $("progressFill").style.width=pct+"%";
-  setStartupProgress(pct, label);
-  setStatus(pct ? "Скачивание модели "+pct+"%" : label);
-}
-function createModelWorker(){
-  if(modelWorker) return modelWorker;
-  if(!('Worker' in window)) throw new Error('Этот браузер не поддерживает Web Worker. Открой сайт в актуальном Chrome.');
-  // Отдельный worker.js надёжнее Blob Worker и работает на HTTPS-хостинге Render.
-  modelWorker = new Worker(new URL('./worker.js', import.meta.url), {type:'module'});
-  modelWorker.onmessage = (event) => {
+
+function startModel(model) {
+  $("loadingOverlay").classList.remove("hidden");
+  $("loadingError").textContent = "";
+  $("loadingTitle").textContent = "Загружаем модель";
+  $("loadingDescription").textContent =
+    "Первый запуск может занять время. Не закрывай страницу.";
+
+  setProgress(0, "Подключение к модели...");
+
+  worker = new Worker("./worker.js", { type: "module" });
+
+  worker.onmessage = event => {
     const data = event.data || {};
-    if(data.type === 'progress') updateLoadProgress(data.data);
-    if(data.type === 'ready') {
-      generator = true;
-      if(workerReadyResolve) workerReadyResolve(true);
-      workerReadyResolve = workerReadyReject = null;
+
+    if (data.type === "progress") {
+      const percent = data.progress || 0;
+      const label = data.file
+        ? "Загрузка: " + data.file
+        : "Загрузка модели...";
+      setProgress(percent, label);
     }
-    if(data.type === 'token' && generationStream) generationStream(data.piece || '');
-    if(data.type === 'done') {
-      if(generationResolve) generationResolve(data.answer || '');
-      generationResolve = generationReject = generationStream = null;
+
+    if (data.type === "status") {
+      $("loadingDescription").textContent = data.message;
     }
-    if(data.type === 'error') {
-      const error = new Error(data.message || 'Ошибка модели');
-      if(workerReadyReject){workerReadyReject(error);workerReadyResolve=workerReadyReject=null;}
-      if(generationReject){generationReject(error);generationResolve=generationReject=generationStream=null;}
+
+    if (data.type === "ready") {
+      modelReady = true;
+      $("loadingOverlay").classList.add("hidden");
+      setStatus("Модель готова");
+      $("sendBtn").disabled = false;
+    }
+
+    if (data.type === "token") {
+      removeTyping();
+
+      if (!currentAssistantBubble) {
+        createStreamingBubble();
+      }
+
+      currentAssistantBubble.textContent += data.text || "";
+      $("chatArea").scrollTop = $("chatArea").scrollHeight;
+    }
+
+    if (data.type === "complete") {
+      finishGeneration(data.text);
+    }
+
+    if (data.type === "error") {
+      removeTyping();
+      generating = false;
+      currentAssistantBubble = null;
+      $("sendBtn").disabled = false;
+
+      const message = data.message || "Неизвестная ошибка";
+      $("loadingError").textContent = message;
+      $("registerError").textContent = message;
+
+      if (!modelReady) {
+        $("loadingTitle").textContent = "Не удалось запустить модель";
+        $("loadingDescription").textContent =
+          "Проверь поддержку WebGPU, интернет и свободную память.";
+        $("loadingOverlay").classList.remove("hidden");
+      } else {
+        addMessage("assistant", "Ошибка генерации: " + message);
+      }
+
+      setStatus("Ошибка запуска");
     }
   };
-  modelWorker.onerror = (event) => {
-    const error = new Error(event.message || 'Не удалось запустить worker.js. Проверь, что файл загружен рядом с index.html.');
-    if(workerReadyReject){workerReadyReject(error);workerReadyResolve=workerReadyReject=null;}
-    if(generationReject){generationReject(error);generationResolve=generationReject=generationStream=null;}
-    modelWorker?.terminate();
-    modelWorker = null;
-    generator = false;
+
+  worker.onerror = error => {
+    console.error(error);
+    $("loadingError").textContent =
+      "Ошибка Worker. Проверь, что worker.js загружен в корень сайта.";
+    setStatus("Ошибка Worker");
   };
-  return modelWorker;
-}
-async function loadModel(){
-  if(generator) return true;
-  if(generatorPromise) return generatorPromise;
-  setStatus('Загрузка модели K-1...');
-  $('loadPanel').hidden=false;
-  $('loadLabel').textContent='Подготовка модели K-1...';
-  $('loadPercent').textContent='0%';
-  $('progressFill').style.width='0%';
-  generatorPromise = (async()=>{
-    try{
-      const worker=createModelWorker();
-      const ready = new Promise((resolve,reject)=>{
-        workerReadyResolve=resolve;
-        workerReadyReject=reject;
-      });
-      worker.postMessage({type:'init'});
-      await ready;
-      $('loadPanel').hidden=true;
-      setStatus('K-1 готов · WASM CPU · Worker',true);
-      return true;
-    }catch(error){
-      generator=false;
-      setStatus('Ошибка загрузки модели');
-      throw error;
-    }finally{
-      workerReadyResolve=workerReadyReject=null;
-    }
-  })();
-  try{return await generatorPromise;}
-  finally{generatorPromise=null;}
-}
-function generateInWorker(messages,onToken){
-  if(!modelWorker) return Promise.reject(new Error('Фоновый поток модели не создан'));
-  return new Promise((resolve,reject)=>{
-    generationResolve=resolve; generationReject=reject; generationStream=onToken;
-    modelWorker.postMessage({type:'generate',messages});
+
+  worker.postMessage({
+    type: "init",
+    model: model
   });
 }
-function getGeneratedContent(output){
-  const value=output?.[0]?.generated_text;
-  if(Array.isArray(value)) return value[value.length-1]?.content || "";
-  return typeof value === "string" ? value : "";
+
+function createStreamingBubble() {
+  const row = document.createElement("div");
+  row.className = "message assistant";
+
+  const avatar = document.createElement("div");
+  avatar.className = "message-avatar";
+  avatar.textContent = "K";
+
+  const content = document.createElement("div");
+  content.className = "message-content";
+
+  const name = document.createElement("div");
+  name.className = "message-name";
+  name.textContent = "K-1";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = "";
+
+  content.append(name, bubble);
+  row.append(avatar, content);
+  $("messages").appendChild(row);
+
+  currentAssistantBubble = bubble;
 }
-async function sendMessage(rawText){
-  if(busy) return;
-  let text=rawText.trim();
-  if(attachedText){ text=(text ? text+"\n\n" : "") + "Содержимое файла "+attachedName+":\n"+attachedText; }
-  if(!text) return;
-  if(!activeChat()) createChat();
-  busy=true; $('send').disabled=true;
-  appendMessage('user',text);
-  $('prompt').value=''; resizePrompt();
-  attachedText=''; attachedName=''; $('fileInput').value=''; $('attachBtn').textContent='＋ Текстовый файл';
-  const typing=showTyping();
-  let streamed='', renderTimer=null;
-  try{
-    setStatus(generator ? 'K-1 думает · фоновый поток' : 'Загрузка модели...');
-    await loadModel();
-    const c=activeChat();
-    // Берём последние реплики, чтобы K-1 видел контекст, но не переполнял маленькую модель.
-    const history=c.messages.slice(-8).map(m=>({role:m.role,content:m.text.slice(-1100)}));
-    const latestUserText=[...c.messages].reverse().find(m=>m.role==='user')?.text || '';
-    const hasCyrillic=/[А-Яа-яЁё]/.test(latestUserText);
-    const hasLatin=/[A-Za-z]/.test(latestUserText);
-    const languageRule = hasCyrillic
-      ? 'ВАЖНО: последнее сообщение пользователя содержит кириллицу. Ответь строго на русском языке. Не используй английский, кроме имён, терминов и кода.'
-      : (hasLatin ? 'IMPORTANT: The latest user message is in English. Reply in English.' : 'ВАЖНО: Отвечай на русском языке.');
-    setStatus('K-1 отвечает · WASM CPU · Worker',true);
-    const answer=await generateInWorker([
-      {role:'system',content:SYSTEM_PROMPT+'\n\n'+languageRule}, ...history
-    ],(piece)=>{
-      streamed+=piece;
-      if(renderTimer===null){
-        renderTimer=setTimeout(()=>{renderRichText(typing.bubble,streamed,true);renderTimer=null;scrollToBottom();},180);
-      }
+
+function finishGeneration(finalText) {
+  removeTyping();
+
+  const chat = currentChat();
+  const answer = (finalText || currentAssistantBubble?.textContent || "").trim();
+
+  if (chat && answer) {
+    chat.messages.push({
+      role: "assistant",
+      content: answer
     });
-    if(renderTimer!==null){clearTimeout(renderTimer);renderTimer=null;}
-    const finalText=(streamed.trim() || answer.trim() || 'Не удалось получить текстовый ответ.');
-    typing.row.classList.remove('ai-working'); renderRichText(typing.bubble,finalText);
-    const headStrong=typing.head.querySelector('b'); typing.head.textContent=''; typing.head.append(headStrong,document.createTextNode(' · ответ готов'));
-    c.messages.push({role:'assistant',text:finalText,time:Date.now()}); c.updated=Date.now(); saveChats(); renderChatList();
-    setStatus('K-1 готов · WASM CPU · Worker',true);
-  }catch(err){
-    if(renderTimer!==null) clearTimeout(renderTimer);
-    typing.row.remove();
-    const msg=String(err?.message || err || 'Неизвестная ошибка');
-    appendMessage('assistant','Не удалось выполнить запрос.\n\n'+msg+'\n\nПроверь интернет и свободную память. Генерация вынесена в Web Worker, чтобы интерфейс меньше зависал.');
-    setStatus('Ошибка генерации'); console.error(err);
-  }finally{
-    busy=false; $('send').disabled=!$('prompt').value.trim() && !attachedText; $('prompt').focus(); $('loadPanel').hidden=true;
+    saveChats();
   }
-}
-function resizePrompt(){ const p=$("prompt"); p.style.height="auto"; p.style.height=Math.min(p.scrollHeight,140)+"px"; }
-function closeSidebar(){ $("sidebar").classList.remove("open"); }
-function downloadFile(name,data,type){ const blob=new Blob([data],{type}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1200); }
-function downloadCurrentChat(){ const c=activeChat(); if(!c){showToast("Нет активного чата");return;} const txt=c.messages.map(m=>(m.role==="user"?"Вы":"K-1")+":\n"+m.text).join("\n\n"); downloadFile("KaliAI_chat.txt",txt,"text/plain;charset=utf-8"); }
 
-$("newChat").onclick=createChat;
-$("search").oninput=renderChatList;
-$("menu").onclick=()=>$("sidebar").classList.toggle("open");
-$("settingsBtn").onclick=$("topSettings").onclick=()=>$("overlay").classList.add("open");
-$("overlay").onclick=e=>{if(e.target===$("overlay") || e.target.hasAttribute("data-close")) $("overlay").classList.remove("open");};
-$("closeSettingsBtn").onclick=()=>$("overlay").classList.remove("open");
-$("loadModelBtn").onclick=async()=>{try{await loadModel();showToast("K-1 готов к работе");}catch(e){showToast("Ошибка загрузки: "+e.message);}};
-$("downloadChatBtn").onclick=downloadCurrentChat;
-$("exportBtn").onclick=()=>downloadFile("KaliAI_history.json",JSON.stringify(chats,null,2),"application/json");
-$("clearBtn").onclick=()=>{if(confirm("Удалить всю историю чатов?")){chats=[];currentId=null;saveChats();createChat();showToast("История очищена");}};
-$("attachBtn").onclick=()=>$("fileInput").click();
-$("fileInput").onchange=async e=>{
-  const file=e.target.files?.[0]; if(!file)return;
-  if(file.size>65536){showToast("Файл слишком большой. Максимум 64 КБ.");e.target.value="";return;}
-  try{attachedText=await file.text();attachedName=file.name;$("attachBtn").textContent="✓ "+file.name.slice(0,20);$("send").disabled=false;showToast("Текст файла добавлен к сообщению");}
-  catch{showToast("Не удалось прочитать файл");}
+  currentAssistantBubble = null;
+  generating = false;
+  $("sendBtn").disabled = false;
+  setStatus("Модель готова");
+  renderHistory();
+}
+
+function sendMessage(text) {
+  text = (text || "").trim();
+
+  if (!text || generating) return;
+
+  if (!modelReady || !worker) {
+    alert("Модель ещё загружается. Подожди завершения запуска.");
+    return;
+  }
+
+  const chat = currentChat();
+  if (!chat) createChat();
+
+  addMessage("user", text);
+  $("prompt").value = "";
+  $("prompt").style.height = "48px";
+
+  generating = true;
+  $("sendBtn").disabled = true;
+  currentAssistantBubble = null;
+
+  addTyping();
+  setStatus("K-1 думает...");
+
+  const messages = currentChat().messages.map(m => ({
+    role: m.role === "assistant" ? "assistant" : "user",
+    content: m.content
+  }));
+
+  worker.postMessage({
+    type: "generate",
+    messages: messages
+  });
+}
+
+/* Регистрация */
+$("startBtn").onclick = () => {
+  const name = $("userName").value.trim();
+  const age = $("userAge").value;
+  const model = $("modelChoice").value;
+
+  if (!name) {
+    $("registerError").textContent = "Введи имя, чтобы продолжить.";
+    return;
+  }
+
+  profile = { name, age, model };
+  saveProfile();
+
+  $("profileName").textContent = name;
+  $("avatar").textContent = name.slice(0,1).toUpperCase();
+
+  $("registerOverlay").classList.add("hidden");
+
+  if (!currentChatId) createChat();
+
+  startModel(model);
 };
-$("prompt").addEventListener("input",()=>{
-  resizePrompt(); $("composer").classList.toggle("is-typing",!!$("prompt").value);
-  $("send").disabled=busy || (!$("prompt").value.trim() && !attachedText);
-});
-$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage($("prompt").value);}});
-$("send").onclick=()=>sendMessage($("prompt").value);
-document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>sendMessage(b.dataset.prompt));
 
-if(chats.length){ currentId=chats[0].id; renderAll(); }
-else createChat();
+function showRegistration() {
+  $("registerOverlay").classList.remove("hidden");
+  $("loadingOverlay").classList.add("hidden");
+}
 
-function setStartupProgress(percent, label){
-  const p=Math.max(0,Math.min(100,Number(percent)||0));
-  $('startupFill').style.width=p+'%';
-  $('startupPercent').textContent=p+'%';
-  if(label) $('startupStatus').textContent=label;
-}
-function showStartupError(error){
-  $('startupError').style.display='block';
-  $('startupError').textContent='Не удалось загрузить модель: '+(error?.message || error)+' Проверь интернет и свободную память. Не закрывай страницу во время загрузки.';
-  $('startupRetry').style.display='inline-block';
-  $('startupStatus').textContent='Загрузка остановлена';
-}
-async function startK1(){
-  $('startupError').style.display='none';
-  $('startupRetry').style.display='none';
-  setStartupProgress(0,'Подключение к модели...');
-  try{
-    await loadModel();
-    setStartupProgress(100,'Модель готова');
-    $('startupGate').hidden=true;
-    $('loadPanel').hidden=true;
-    setStatus('K-1 готов · WASM CPU · Worker',true);
-  }catch(error){
-    showStartupError(error);
+/* Кнопки и события */
+$("newChat").onclick = () => {
+  createChat();
+  $("sidebar").classList.remove("open");
+};
+
+$("menuBtn").onclick = () => {
+  $("sidebar").classList.toggle("open");
+};
+
+$("sendBtn").onclick = () => sendMessage($("prompt").value);
+
+$("prompt").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage($("prompt").value);
   }
-}
-$('startupRetry').addEventListener('click',()=>{
-  if(modelWorker){modelWorker.terminate();modelWorker=null;}
-  generator=false;
-  startK1();
 });
-setStatus("Модель не загружена · CPU/WASM");
-startK1();
+
+$("prompt").addEventListener("input", () => {
+  const area = $("prompt");
+  area.style.height = "48px";
+  area.style.height = Math.min(area.scrollHeight,150) + "px";
+});
+
+$("messages").addEventListener("click", event => {
+  const button = event.target.closest("[data-prompt]");
+  if (button) sendMessage(button.dataset.prompt);
+});
+
+$("clearChat").onclick = () => {
+  const chat = currentChat();
+  if (!chat) return;
+
+  if (confirm("Очистить сообщения в этом чате?")) {
+    chat.messages = [];
+    chat.title = "Новый чат";
+    saveChats();
+    renderHistory();
+    renderMessages();
+  }
+};
+
+$("downloadChat").onclick = () => {
+  const chat = currentChat();
+  if (!chat) return;
+
+  const content = chat.messages.map(m =>
+    (m.role === "user" ? profile.name : "K-1") +
+    ":\n" + m.content
+  ).join("\n\n");
+
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "KaliAI_chat.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+/* Первичная загрузка */
+loadChats();
+
+try {
+  profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+} catch {
+  profile = null;
+}
+
+if (profile && profile.name && profile.model) {
+  $("profileName").textContent = profile.name;
+  $("avatar").textContent = profile.name.slice(0,1).toUpperCase();
+
+  if (chats.length) {
+    currentChatId = chats[0].id;
+  } else {
+    createChat();
+  }
+
+  renderHistory();
+  renderMessages();
+  $("registerOverlay").classList.add("hidden");
+  startModel(profile.model);
+} else {
+  showRegistration();
+  $("sendBtn").disabled = true;
+}
 </script>
 </body>
 </html>
