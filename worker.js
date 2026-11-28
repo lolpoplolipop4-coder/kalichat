@@ -11,7 +11,7 @@ let generating = false;
 
 const MODELS = {
   qwen3: {
-    id: "webgpu/Qwen3-4B-ONNX",
+    id: id: "onnx-community/Qwen3-4B-ONNX",,
     dtype: "q4f16",
     device: "webgpu",
     name: "Qwen3-4B"
