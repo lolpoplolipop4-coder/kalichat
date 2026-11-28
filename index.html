@@ -50,8 +50,7 @@ const MODEL_ID = "onnx-community/Qwen2.5-0.5B-Instruct";
 const SYSTEM_PROMPT = "Ты K-1 — искусственный интеллект проекта KaliAI. Твой характер дружелюбный, умный, спокойный и самостоятельный. Отвечай на русском языке, если пользователь не просит другой язык. Объясняй сложные вещи понятными словами. Не выдумывай факты, если не знаешь ответа. Помогай с программированием, обучением, идеями и повседневными задачами.";
 
 // Не используем WebGPU: вычисления идут через ONNX Runtime WebAssembly на CPU.
-env.useBrowserCache = true;
-env.allowRemoteModels = true;
+// Настройки Transformers.js задаются после динамического импорта библиотеки.
 
 let chats = loadSavedChats();
 let currentId = null;
@@ -174,8 +173,10 @@ async function loadModel(){
         const lib = await import(TRANSFORMERS_URL);
         pipelineFunction = lib.pipeline;
         TextStreamerClass = lib.TextStreamer;
-        lib.env.useBrowserCache = true;
-        lib.env.allowRemoteModels = true;
+        if (lib.env) {
+          lib.env.useBrowserCache = true;
+          lib.env.allowRemoteModels = true;
+        }
       }
       const pipe=await pipelineFunction("text-generation", MODEL_ID, {
         dtype:"q8",
