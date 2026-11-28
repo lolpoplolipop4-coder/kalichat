@@ -1,102 +1,172 @@
-let pipe = null;
-let transformers = null;
+import { pipeline, env } from
+  "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
+
+env.allowRemoteModels = true;
+env.allowLocalModels = false;
+env.useBrowserCache = true;
+
+let generator = null;
 let loading = false;
 let generating = false;
 
-const MODEL_ID = "onnx-community/Qwen2.5-0.5B-Instruct";
-const LIB_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
+const MODELS = {
+  qwen3: {
+    id: "webgpu/Qwen3-4B-ONNX",
+    dtype: "q4f16",
+    device: "webgpu",
+    name: "Qwen3-4B"
+  },
+
+  qwen25: {
+    id: "onnx-community/Qwen2.5-0.5B-Instruct",
+    dtype: "q4",
+    device: "webgpu",
+    name: "Qwen2.5-0.5B"
+  }
+};
+
+function send(type, data = {}) {
+  self.postMessage({ type, ...data });
+}
+
+function sendError(error) {
+  send("error", {
+    message: error?.message || String(error)
+  });
+}
+
+async function initialize(modelKey) {
+  if (loading) return;
+
+  loading = true;
+  generator = null;
+
+  try {
+    const config = MODELS[modelKey];
+
+    if (!config) {
+      throw new Error("Неизвестная модель: " + modelKey);
+    }
+
+    send("status", {
+      message: "Проверяем поддержку WebGPU..."
+    });
+
+    if (!self.navigator?.gpu) {
+      throw new Error(
+        "WebGPU недоступен. Попробуй Chrome с поддержкой WebGPU или выбери другое устройство."
+      );
+    }
+
+    const adapter = await self.navigator.gpu.requestAdapter();
+
+    if (!adapter) {
+      throw new Error(
+        "Не удалось получить WebGPU-адаптер. Возможно, устройство не поддерживает запуск модели."
+      );
+    }
+
+    send("status", {
+      message: "WebGPU доступен. Загружаем " + config.name + "..."
+    });
+
+    generator = await pipeline(
+      "text-generation",
+      config.id,
+      {
+        device: config.device,
+        dtype: config.dtype,
+        progress_callback: (progress) => {
+          if (progress.status === "progress") {
+            send("progress", {
+              progress: progress.progress || 0,
+              file: progress.file || "Файл модели"
+            });
+          } else {
+            send("status", {
+              message: progress.status || "Подготовка модели..."
+            });
+          }
+        }
+      }
+    );
+
+    send("progress", {
+      progress: 100,
+      file: "Модель загружена"
+    });
+
+    send("ready", {
+      model: config.name
+    });
+
+  } catch (error) {
+    sendError(error);
+  } finally {
+    loading = false;
+  }
+}
+
+async function generate(messages) {
+  if (!generator) {
+    sendError(new Error("Модель ещё не загружена."));
+    return;
+  }
+
+  if (generating) return;
+
+  generating = true;
+
+  try {
+    const conversation = [
+      {
+        role: "system",
+        content:
+          "Ты K-1 — искусственный интеллект KaliAI. " +
+          "Отвечай на русском языке, если пользователь не просит другой язык. " +
+          "Будь полезным, точным и дружелюбным. " +
+          "Если не знаешь ответ, честно скажи об этом. " +
+          "Объясняй сложные вещи понятным языком."
+      },
+      ...messages
+    ];
+
+    const result = await generator(conversation, {
+      max_new_tokens: 256,
+      temperature: 0.7,
+      top_p: 0.8,
+      top_k: 20,
+      repetition_penalty: 1.05,
+      do_sample: true
+    });
+
+    const answer =
+      result?.[0]?.generated_text?.at(-1)?.content ||
+      result?.[0]?.generated_text ||
+      "";
+
+    const text = typeof answer === "string"
+      ? answer
+      : JSON.stringify(answer);
+
+    send("token", { text });
+    send("complete", { text });
+
+  } catch (error) {
+    sendError(error);
+  } finally {
+    generating = false;
+  }
+}
 
 self.onmessage = async (event) => {
   const data = event.data || {};
 
   if (data.type === "init") {
-    if (pipe) {
-      self.postMessage({ type: "ready" });
-      return;
-    }
-    if (loading) return;
-    loading = true;
-    try {
-      self.postMessage({ type: "progress", data: { status: "initiate" } });
-
-      transformers = await import(LIB_URL);
-
-      // Включаем браузерный Cache API: повторное посещение сможет
-      // использовать уже загруженные файлы модели, если браузер их не удалил.
-      if (transformers.env) {
-        transformers.env.useBrowserCache = true;
-        transformers.env.allowRemoteModels = true;
-        if (transformers.env.backends?.onnx?.wasm) {
-          transformers.env.backends.onnx.wasm.numThreads = 1;
-          transformers.env.backends.onnx.wasm.proxy = false;
-        }
-      }
-
-      pipe = await transformers.pipeline("text-generation", MODEL_ID, {
-        dtype: "q8",
-        device: "wasm",
-        progress_callback: (progress) => {
-          self.postMessage({ type: "progress", data: progress });
-        }
-      });
-
-      loading = false;
-      self.postMessage({ type: "ready" });
-    } catch (error) {
-      loading = false;
-      pipe = null;
-      self.postMessage({
-        type: "error",
-        phase: "init",
-        message: String(error?.message || error)
-      });
-    }
-    return;
+    await initialize(data.model);
   }
 
   if (data.type === "generate") {
-    if (!pipe || !transformers) {
-      self.postMessage({ type: "error", phase: "generate", message: "Модель ещё не загружена." });
-      return;
-    }
-    if (generating) {
-      self.postMessage({ type: "error", phase: "generate", message: "Предыдущая генерация ещё выполняется." });
-      return;
-    }
-
-    generating = true;
-    try {
-      const streamer = new transformers.TextStreamer(pipe.tokenizer, {
-        skip_prompt: true,
-        skip_special_tokens: true,
-        callback_function: (piece) => {
-          self.postMessage({ type: "token", piece });
-        }
-      });
-
-      const output = await pipe(data.messages, {
-        max_new_tokens: 224,
-        do_sample: true,
-        temperature: 0.25,
-        top_p: 0.9,
-        repetition_penalty: 1.08,
-        streamer
-      });
-
-      const value = output?.[0]?.generated_text;
-      const answer = Array.isArray(value)
-        ? (value[value.length - 1]?.content || "")
-        : (typeof value === "string" ? value : "");
-
-      self.postMessage({ type: "done", answer });
-    } catch (error) {
-      self.postMessage({
-        type: "error",
-        phase: "generate",
-        message: String(error?.message || error)
-      });
-    } finally {
-      generating = false;
-    }
+    await generate(data.messages || []);
   }
 };
