@@ -6,668 +6,306 @@
 <meta name="theme-color" content="#09090b">
 <title>KaliAI K-1</title>
 <style>
-:root{
-  --bg:#09090b;--side:#111113;--panel:#19191d;
-  --text:#f5f5f5;--muted:#929297;--line:#ffffff16;
-  --yellow:#ffd32a;--bubble:#19191d;
-}
+:root{--bg:#09090b;--panel:#151518;--yellow:#ffd32a;--text:#f5f5f5;--muted:#929297;--line:#ffffff18}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font:15px system-ui,sans-serif;height:100dvh;overflow:hidden
-}
+body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui;height:100dvh;overflow:hidden}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 .app{height:100%;display:flex}
-.sidebar{
-  width:260px;flex-shrink:0;background:var(--side);
-  border-right:1px solid var(--line);padding:15px;
-  display:flex;flex-direction:column;z-index:5
-}
-.brand{display:flex;align-items:center;gap:11px;padding:5px 5px 22px}
-.logo{
-  width:42px;height:42px;border-radius:13px;
-  display:grid;place-items:center;
-  background:linear-gradient(140deg,#ffe778,#eeb400);
-  color:#171300;font-size:28px;font-weight:1000
-}
+.sidebar{width:255px;background:#111113;border-right:1px solid var(--line);padding:15px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.logo{width:43px;height:43px;border-radius:13px;background:var(--yellow);color:#171300;display:grid;place-items:center;font-size:29px;font-weight:1000}
 .brand-name{font-weight:950;letter-spacing:3px}
 .brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px}
-.new-chat{
-  background:var(--yellow);color:#171300;border:0;
-  border-radius:12px;padding:12px;font-weight:850
-}
-.search{
-  margin-top:13px;width:100%;padding:10px;
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:10px;color:var(--text);outline:none
-}
-.section{font-size:10px;color:#777;letter-spacing:2px;margin:22px 7px 9px}
-.chat-list{flex:1;overflow:auto}
-.chat-item{
-  width:100%;padding:10px;border:1px solid transparent;
-  border-radius:10px;background:transparent;color:#bbb;
-  text-align:left;margin:2px 0;display:flex;gap:9px
-}
-.chat-item:hover{background:var(--panel)}
-.chat-item.active{background:#292719;color:white;border-color:#ffd32a30}
-.chat-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.side-bottom{border-top:1px solid var(--line);padding-top:10px}
-.side-action{
-  display:block;width:100%;padding:10px;text-align:left;
-  border:0;background:transparent;color:#aaa;border-radius:9px
-}
-.side-action:hover{background:var(--panel);color:white}
-.side-action span{color:var(--yellow);margin-right:8px}
-.profile{display:flex;gap:10px;align-items:center;padding:12px 5px}
-.profile-icon{
-  width:30px;height:30px;border-radius:10px;
-  background:#302b18;color:var(--yellow);
-  display:grid;place-items:center;font-weight:900
-}
-.profile small{display:block;color:var(--muted);font-size:10px}
+.new{background:var(--yellow);color:#171300;border:0;border-radius:11px;padding:12px;font-weight:850}
+.chatlist{flex:1;overflow:auto;margin-top:15px}
+.chatitem{display:block;width:100%;text-align:left;padding:10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#bbb;margin:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chatitem.active{background:#292719;border-color:#ffd32a35;color:white}
+.sidebottom{border-top:1px solid var(--line);padding-top:12px}
+.sidebottom button{width:100%;padding:10px;background:transparent;border:0;color:#aaa;text-align:left}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{
-  height:64px;flex-shrink:0;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;padding:0 20px
-}
-.top-title{font-weight:850}
-.status{font-size:10px;color:var(--muted)}
-.dot{
-  display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:#777;margin-right:6px
-}
-.dot.ready{background:#78dc83}
-.pill{
-  font-size:10px;color:var(--yellow);border:1px solid #ffd32a40;
-  padding:5px 9px;border-radius:30px
-}
-.icon-btn{background:transparent;color:#aaa;border:0;padding:9px}
-.mobile-menu{display:none}
-.content{flex:1;overflow:auto;scroll-behavior:smooth}
-.welcome{max-width:750px;margin:auto;text-align:center;padding:45px 20px}
-.hero-logo{
-  width:70px;height:70px;border-radius:23px;margin:0 auto 22px;
-  display:grid;place-items:center;background:linear-gradient(140deg,#ffe778,#eeb400);
-  color:#171300;font-size:46px;font-weight:1000;
-  animation:float 4s ease-in-out infinite;
-  box-shadow:0 12px 45px #ffd32a25
-}
-.eyebrow{font-size:10px;color:var(--yellow);letter-spacing:4px;font-weight:900}
-h1{font-size:clamp(32px,5vw,47px);line-height:1.08;letter-spacing:-2px;margin:14px 0}
+.topbar{height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex-shrink:0}
+.topbar strong{font-size:14px}
+.status{font-size:11px;color:var(--muted)}
+.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#888;margin-right:6px}
+.status.ready i{background:#6fda83}
+.content{flex:1;overflow:auto;overscroll-behavior:contain}
+.welcome{max-width:700px;margin:auto;text-align:center;padding:45px 18px}
+.hero{width:70px;height:70px;border-radius:22px;background:var(--yellow);color:#171300;font-size:46px;font-weight:1000;display:grid;place-items:center;margin:0 auto 20px;animation:float 4s ease-in-out infinite;box-shadow:0 10px 40px #ffd32a20}
+.eyebrow{color:var(--yellow);font-size:10px;letter-spacing:4px;font-weight:900}
+h1{font-size:clamp(32px,5vw,46px);letter-spacing:-2px;margin:12px 0}
 h1 span{color:var(--yellow)}
-.welcome p{color:var(--muted);max-width:470px;margin:0 auto 28px;font-size:14px}
-.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;margin:auto}
-.suggestion{
-  padding:14px;text-align:left;border-radius:14px;
-  border:1px solid var(--line);background:#17171a;color:white;transition:.2s
-}
-.suggestion:hover{transform:translateY(-3px);border-color:#ffd32a60}
+.welcome p{color:var(--muted);font-size:14px}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px auto;max-width:570px}
+.suggestion{background:#17171a;color:white;border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left}
 .suggestion b{display:block;font-size:12px}
-.suggestion small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
-.suggestion i{float:right;color:var(--yellow);font-style:normal;font-size:19px}
-.messages{
-  max-width:850px;margin:auto;padding:25px 22px;
-  display:flex;flex-direction:column;gap:20px
-}
-.message{display:flex;gap:11px;animation:appear .2s ease}
+.suggestion small{display:block;color:var(--muted);margin-top:5px}
+.messages{max-width:850px;margin:auto;padding:22px;display:flex;flex-direction:column;gap:20px}
+.message{display:flex;gap:10px;animation:appear .22s ease-out}
 .message.user{flex-direction:row-reverse}
-.avatar{
-  width:32px;height:32px;flex-shrink:0;border-radius:10px;
-  display:grid;place-items:center;font-weight:900
-}
-.assistant .avatar{background:linear-gradient(140deg,#ffe778,#eeb400);color:#171300}
+.avatar{width:32px;height:32px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;font-weight:900}
+.assistant .avatar{background:var(--yellow);color:#171300}
 .user .avatar{background:#303035}
-.msg-body{max-width:min(720px,calc(100% - 43px));min-width:0}
-.msg-head{font-size:11px;color:var(--muted);margin-bottom:7px}
-.msg-head b{color:#ddd;margin-right:8px}
-.bubble{
-  background:var(--bubble);border:1px solid var(--line);
-  border-radius:4px 15px 15px 15px;padding:12px 15px;
-  font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap
-}
-.user .bubble{background:#2a271b;border-color:#ffd32a28;border-radius:15px 4px 15px 15px}
-.msg-actions{display:flex;gap:5px;margin-top:5px;opacity:.6}
-.message:hover .msg-actions{opacity:1}
-.user .msg-actions{justify-content:flex-end}
-.mini{border:0;background:transparent;color:#888;padding:4px 7px;font-size:11px}
-.mini:hover{color:var(--yellow)}
-.composer-area{padding:12px 18px max(14px,env(safe-area-inset-bottom))}
-.composer{
-  max-width:850px;margin:auto;background:#17171a;
-  border:1px solid var(--line);border-radius:17px;padding:10px;
-  transition:.2s
-}
-.composer:focus-within{border-color:#ffd32a70;box-shadow:0 0 0 3px #ffd32a0c}
-textarea{
-  display:block;width:100%;resize:none;max-height:140px;min-height:34px;
-  background:transparent;border:0;outline:0;color:white;padding:5px 7px
-}
-textarea::placeholder{color:#777}
-.composer-tools{display:flex;align-items:center;justify-content:space-between}
-.tool{background:transparent;border:0;color:#999;padding:7px 9px;font-size:12px}
-.send{
-  width:37px;height:37px;border:0;border-radius:11px;
-  background:var(--yellow);color:#171300;font-weight:1000;font-size:20px
-}
-.send:disabled{opacity:.35}
-.disclaimer{text-align:center;color:#666;font-size:10px;margin-top:9px}
-.typing{display:flex;gap:5px;padding:6px}
-.typing i{
-  width:6px;height:6px;border-radius:50%;background:var(--yellow);
-  animation:bounce .8s infinite
-}
+.msgbody{max-width:calc(100% - 42px);min-width:0}
+.msghead{font-size:11px;color:var(--muted);margin-bottom:7px}
+.bubble{background:#19191d;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:14px}
+.user .bubble{background:#292619;border-color:#ffd32a30;border-radius:14px 4px 14px 14px}
+.typing{display:flex;gap:5px;padding:7px 4px;align-items:center}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:bounce .8s infinite}
 .typing i:nth-child(2){animation-delay:.15s}
 .typing i:nth-child(3){animation-delay:.3s}
-.overlay{
-  position:fixed;inset:0;background:#000a;z-index:20;
-  display:none;align-items:center;justify-content:center;padding:15px
-}
-.overlay.open{display:flex}
-.modal{
-  width:min(430px,100%);background:#18181b;border:1px solid var(--line);
-  border-radius:18px;padding:20px
-}
-.modal-head{display:flex;justify-content:space-between;align-items:center}
-.modal h2{font-size:18px}
-.close{background:#29292d;color:white;border:0;border-radius:8px;padding:6px 11px}
-.setting{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;padding:14px 0;border-bottom:1px solid var(--line)
-}
-.setting b{display:block;font-size:13px}
-.setting small{display:block;color:#888;font-size:11px}
-.modal-btn{
-  width:100%;padding:11px;margin-top:10px;text-align:left;
-  border-radius:10px;border:1px solid var(--line);background:#242428;color:white
-}
-.toast{
-  position:fixed;bottom:100px;left:50%;transform:translate(-50%,15px);
-  opacity:0;pointer-events:none;background:#29292d;border:1px solid var(--line);
-  padding:10px 14px;border-radius:10px;z-index:30;font-size:12px;transition:.2s
-}
+.aiworking .avatar{animation:pulse 1.5s infinite}
+.composerarea{padding:12px 15px max(12px,env(safe-area-inset-bottom))}
+.composer{max-width:850px;margin:auto;background:#17171a;border:1px solid var(--line);border-radius:16px;padding:10px;transition:border-color .2s,box-shadow .2s}
+.composer:focus-within{border-color:#ffd32a80;box-shadow:0 0 0 3px #ffd32a0c}
+textarea{width:100%;resize:none;max-height:130px;min-height:35px;background:transparent;border:0;outline:0;color:white;padding:5px}
+textarea::placeholder{color:#777}
+.tools{display:flex;justify-content:space-between;align-items:center}
+.tools small{color:#777;font-size:10px}
+.send{width:38px;height:38px;border:0;border-radius:11px;background:var(--yellow);color:#171300;font-size:21px;font-weight:900}
+.send:disabled{opacity:.35}
+.loadbox{max-width:850px;margin:0 auto 10px;padding:0 20px}
+.loadcard{background:#17171a;border:1px solid var(--line);border-radius:11px;padding:12px}
+.loadrow{display:flex;justify-content:space-between;font-size:11px;color:#bbb;margin-bottom:8px}
+.progress{height:4px;background:#333;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--yellow);transition:width .2s}
+.note{text-align:center;color:#666;font-size:10px;margin-top:8px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,10px);opacity:0;background:#29292d;padding:10px 15px;border-radius:10px;font-size:12px;transition:.2s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.file-chip{font-size:11px;color:#ddd;margin:4px;display:inline-block}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes float{50%{transform:translateY(-7px)}}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}
+.modal.open{display:flex}
+.modalbox{background:#19191d;border:1px solid var(--line);border-radius:16px;padding:20px;width:min(420px,100%)}
+.modalbox button{display:block;width:100%;padding:12px;margin-top:9px;border-radius:9px;background:#29292d;color:white;border:1px solid var(--line);text-align:left}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{50%{transform:translateY(-5px)}}
 @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
-@media(max-width:700px){
- .sidebar{position:fixed;inset:0 auto 0 0;width:min(285px,85vw);transform:translateX(-105%);transition:.25s}
- .sidebar.open{transform:translateX(0)}
- .mobile-menu{display:inline-block;background:none;border:0;color:white;font-size:20px}
- .topbar{padding:0 12px;height:58px}
- .welcome{padding:30px 14px}
- .hero-logo{width:60px;height:60px;font-size:39px}
- h1{font-size:34px}
- .suggestions{grid-template-columns:1fr}
- .messages{padding:18px 11px}
- .composer-area{padding:8px 10px max(12px,env(safe-area-inset-bottom))}
+@keyframes pulse{50%{box-shadow:0 0 0 5px #ffd32a20}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:650px){
+.sidebar{position:fixed;inset:0 auto 0 0;width:270px;transform:translateX(-105%);transition:transform .2s}
+.sidebar.open{transform:translateX(0)}
+.mobile{display:inline-block!important}
+.topbar{padding:0 10px;height:55px}
+.welcome{padding:30px 12px}
+.suggestions{grid-template-columns:1fr}
+.messages{padding:16px 10px}
+.composerarea{padding:8px 9px max(12px,env(safe-area-inset-bottom))}
 }
+.mobile{display:none;background:transparent;border:0;color:white;font-size:20px}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <div class="logo">K</div>
-    <div><div class="brand-name">KALIAI</div><div class="brand-sub">K-1 · AI ASSISTANT</div></div>
-  </div>
-  <button class="new-chat" id="newChat">＋ Новый чат</button>
-  <input class="search" id="search" placeholder="⌕ Поиск чатов...">
-  <div class="section">ИСТОРИЯ</div>
-  <div class="chat-list" id="chatList"></div>
-  <div class="side-bottom">
-    <button class="side-action" id="export"><span>⇩</span> Экспорт истории</button>
-    <button class="side-action" id="settingsBtn"><span>⚙</span> Настройки</button>
-    <div class="profile">
-      <div class="profile-icon">K</div>
-      <div><b>Пользователь</b><small>Локальный профиль</small></div>
-    </div>
-  </div>
+ <div class="brand"><div class="logo">K</div><div><div class="brand-name">KALIAI</div><div class="brand-sub">K-1 · AI ASSISTANT</div></div></div>
+ <button class="new" id="newChat">＋ Новый чат</button>
+ <div class="chatlist" id="chatlist"></div>
+ <div class="sidebottom">
+  <button id="settings">⚙ Настройки и модель</button>
+  <button id="export">⇩ Экспорт чатов</button>
+  <button id="clear">⌫ Очистить историю</button>
+ </div>
 </aside>
-
 <main class="main">
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px">
-      <button class="mobile-menu" id="menu">☰</button>
-      <div>
-        <div class="top-title">K-1 <span style="color:var(--yellow)">✦</span></div>
-        <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">ИИ не запущен</span></div>
-      </div>
-    </div>
-    <div>
-      <span class="pill">WEBGPU</span>
-      <button class="icon-btn" id="topSettings">⚙</button>
-    </div>
-  </header>
-
-  <section class="content" id="content">
-    <div class="welcome" id="welcome">
-      <div class="hero-logo">K</div>
-      <div class="eyebrow">WELCOME TO KALIAI</div>
-      <h1>Твой разумный<br><span>цифровой помощник.</span></h1>
-      <p>Я K-1 — универсальный помощник KaliAI. Задавай вопросы, изучай новое и создавай проекты.</p>
-      <div class="suggestions">
-        <button class="suggestion" data-prompt="Объясни, как работает искусственный интеллект."><i>✧</i><b>Объяснить сложное</b><small>Простыми словами</small></button>
-        <button class="suggestion" data-prompt="Придумай интересный проект на Python."><i>⌘</i><b>Программирование</b><small>Идеи и помощь с кодом</small></button>
-        <button class="suggestion" data-prompt="Составь план изучения нового навыка на неделю."><i>▤</i><b>Составить план</b><small>Цели и задачи</small></button>
-        <button class="suggestion" data-prompt="Расскажи интересный факт о космосе."><i>☼</i><b>Узнать новое</b><small>Факты и открытия</small></button>
-      </div>
-    </div>
-    <div class="messages" id="messages" hidden></div>
-  </section>
-
-  <footer class="composer-area">
-    <div class="composer">
-      <textarea id="prompt" rows="1" placeholder="Напиши сообщение для K-1..."></textarea>
-      <div class="composer-tools">
-        <div>
-          <button class="tool" id="attach">＋ Файл</button>
-          <input type="file" id="fileInput" multiple hidden>
-        </div>
-        <button class="send" id="send" disabled>↑</button>
-      </div>
-    </div>
-    <div class="disclaimer">KaliAI K-1 · Локальная нейросеть · Ответы могут содержать ошибки</div>
-  </footer>
+ <header class="topbar">
+  <div><button class="mobile" id="menu">☰</button> <strong>K-1</strong><div class="status" id="status"><i></i>Модель не загружена</div></div>
+  <span style="color:var(--yellow);font-size:10px">KALIAI</span>
+ </header>
+ <section class="content" id="content">
+  <div class="welcome" id="welcome">
+   <div class="hero">K</div>
+   <div class="eyebrow">YOUR PERSONAL AI</div>
+   <h1>Привет, я <span>K-1</span></h1>
+   <p>Твой универсальный ИИ-помощник. Спроси меня о чём угодно.</p>
+   <div class="suggestions">
+    <button class="suggestion" data-prompt="Объясни, как работает искусственный интеллект"><b>✦ Изучи ИИ</b><small>Объясни сложные технологии</small></button>
+    <button class="suggestion" data-prompt="Помоги написать программу на Python"><b>⌘ Программирование</b><small>Помощь с кодом и проектами</small></button>
+    <button class="suggestion" data-prompt="Расскажи интересный научный факт"><b>◈ Интересный факт</b><small>Узнай что-нибудь новое</small></button>
+    <button class="suggestion" data-prompt="Помоги составить план на день"><b>◎ Планирование</b><small>Организуй свои задачи</small></button>
+   </div>
+  </div>
+  <div class="messages" id="messages" hidden></div>
+ </section>
+ <div class="loadbox" id="loadbox" hidden>
+  <div class="loadcard"><div class="loadrow"><span id="loadlabel">Подготовка модели...</span><span id="loadpercent">0%</span></div><div class="progress"><div class="fill" id="fill"></div></div></div>
+ </div>
+ <footer class="composerarea">
+  <div class="composer">
+   <textarea id="input" rows="1" placeholder="Напиши сообщение K-1..."></textarea>
+   <div class="tools"><small id="hint">Enter — отправить · Shift+Enter — новая строка</small><button class="send" id="send">↑</button></div>
+  </div>
+  <div class="note">K-1 может ошибаться. Проверяй важную информацию.</div>
+ </footer>
 </main>
 </div>
-
-<div class="overlay" id="overlay">
-  <div class="modal">
-    <div class="modal-head"><h2>Настройки KaliAI</h2><button class="close" data-close>×</button></div>
-    <div class="setting">
-      <div><b>Модель K-1</b><small id="modelSetting">Не загружена</small></div>
-      <span class="pill">QWEN</span>
-    </div>
-    <div class="setting">
-      <div><b>WebGPU</b><small id="gpuSetting">Проверка...</small></div>
-      <span id="gpuIcon">◌</span>
-    </div>
-    <button class="modal-btn" id="loadModel">Запустить / загрузить модель</button>
-    <button class="modal-btn" id="downloadChat">Скачать текущий чат</button>
-    <button class="modal-btn" id="clearAll">Удалить всю историю</button>
-  </div>
+<div class="modal" id="modal">
+ <div class="modalbox">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b>Настройки K-1</b><button id="close" style="width:auto;margin:0">✕</button></div>
+  <p style="color:#999;font-size:12px">Модель работает локально в браузере через WebGPU.</p>
+  <button id="loadModel">▶ Загрузить / проверить модель</button>
+  <button id="diagnose">⌁ Проверить WebGPU</button>
+  <button id="unload">↻ Перезагрузить страницу</button>
+  <p id="diagnostic" style="color:#aaa;font-size:11px;overflow-wrap:anywhere"></p>
+ </div>
 </div>
 <div class="toast" id="toast"></div>
-
 <script type="module">
-import {CreateMLCEngine} from
-  "https://esm.run/@mlc-ai/web-llm";
-
-const $=id=>document.getElementById(id);
-const STORAGE_KEY="kaliai_k1_real_chats_v1";
 const MODEL="Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
-
-const SYSTEM_PROMPT=`
-Ты K-1 — искусственный интеллект проекта KaliAI.
-Твой характер: дружелюбный, умный, спокойный и самостоятельный.
-Отвечай на русском языке, если пользователь не просит другой язык.
-Объясняй сложные вещи понятными словами.
-Не выдумывай факты, если не знаешь ответа.
-Помогай с программированием, обучением, идеями и повседневными задачами.
-`;
-
-let chats=[];
-let current=null;
-let engine=null;
-let enginePromise=null;
-let typing=false;
-let attachments=[];
-
-const makeId=()=>Math.random().toString(36).slice(2,11);
-const now=()=>new Date().toISOString();
-
-function toast(message){
-  $("toast").textContent=message;
-  $("toast").classList.add("show");
-  setTimeout(()=>$("toast").classList.remove("show"),2300);
-}
-
-function save(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chats))}
-  catch(e){toast("Не удалось сохранить историю")}
-}
-
-function active(){return chats.find(c=>c.id===current)}
-
+const SYSTEM="Ты — KaliAI K-1, дружелюбный, умный и честный универсальный ИИ-помощник. Отвечай на языке пользователя. Объясняй понятно, не выдумывай факты. Если не знаешь ответа, честно скажи.";
+const $=id=>document.getElementById(id);
+let engine=null,loading=false,busy=false,currentId=null;
+let chats=JSON.parse(localStorage.getItem("k1_chats")||"[]");
+let messages=[];
+let activeAssistant=null;
+let lastRender=0;
+const save=()=>localStorage.setItem("k1_chats",JSON.stringify(chats));
+const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)};
+function setStatus(text,ready=false){$("status").innerHTML=`<i></i>${text}`;$("status").classList.toggle("ready",ready)}
 function newChat(){
-  const c={id:makeId(),title:"Новый чат",messages:[],updated:now()};
-  chats.unshift(c);
-  current=c.id;
-  save();
-  render();
-  closeMenu();
-  $("prompt").focus();
+ currentId=crypto.randomUUID();messages=[];$("messages").replaceChildren();$("messages").hidden=true;$("welcome").hidden=false;
+ chats.unshift({id:currentId,title:"Новый чат",messages:[]});save();drawChats();$("input").focus();$("sidebar").classList.remove("open");
 }
-
-function loadHistory(){
-  try{
-    chats=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-    if(!Array.isArray(chats))chats=[];
-  }catch(e){chats=[]}
-
-  if(chats.length)current=chats[0].id;
-  else{
-    const c={id:makeId(),title:"Новый чат",messages:[],updated:now()};
-    chats.push(c);
-    current=c.id;
-  }
-  render();
+function drawChats(){
+ $("chatlist").replaceChildren();
+ chats.forEach(c=>{
+  const b=document.createElement("button");b.className="chatitem"+(c.id===currentId?" active":"");b.textContent="▤  "+c.title;
+  b.onclick=()=>openChat(c.id);$("chatlist").append(b);
+ });
 }
-
-function renderList(){
-  const list=$("chatList");
-  list.innerHTML="";
-  const q=$("search").value.toLowerCase();
-  const found=chats.filter(c=>c.title.toLowerCase().includes(q));
-
-  if(!found.length){
-    list.innerHTML='<div style="color:#777;padding:10px;font-size:12px">Чатов нет</div>';
-    return;
-  }
-
-  found.forEach(c=>{
-    const b=document.createElement("button");
-    b.className="chat-item"+(c.id===current?" active":"");
-    const name=document.createElement("span");
-    name.className="chat-name";
-    name.textContent=c.title;
-    b.append("●",name);
-    b.onclick=()=>{current=c.id;render();closeMenu()};
-    list.append(b);
-  });
+function openChat(id){
+ const c=chats.find(x=>x.id===id);if(!c)return;
+ currentId=id;messages=c.messages||[];$("messages").replaceChildren();
+ $("welcome").hidden=messages.length>0;$("messages").hidden=!messages.length;
+ messages.forEach(m=>addMessage(m.role,m.content,false));
+ drawChats();$("sidebar").classList.remove("open");scrollBottom();
 }
-
-function escapeHTML(s){
-  return String(s).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
+function persist(){
+ const c=chats.find(x=>x.id===currentId);if(c){c.messages=messages;save();drawChats()}
 }
-
-function renderMessage(m,index){
-  const el=document.createElement("div");
-  el.className="message "+m.role;
-
-  el.innerHTML=`
-    <div class="avatar">${m.role==="user"?"●":"K"}</div>
-    <div class="msg-body">
-      <div class="msg-head"><b>${m.role==="user"?"Вы":"K-1"}</b>
-      ${new Date(m.time).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</div>
-      <div class="bubble">${escapeHTML(m.text).replace(/\n/g,"<br>")}</div>
-      <div class="msg-actions"><button class="mini copy">Копировать</button></div>
-    </div>`;
-
-  el.querySelector(".copy").onclick=async()=>{
-    try{
-      await navigator.clipboard.writeText(m.text);
-      toast("Скопировано");
-    }catch(e){toast("Копирование недоступно")}
-  };
-  return el;
+function addMessage(role,text,saveIt=true){
+ $("welcome").hidden=true;$("messages").hidden=false;
+ const wrap=document.createElement("article");wrap.className="message "+role;
+ const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=role==="user"?"Я":"K";
+ const body=document.createElement("div");body.className="msgbody";
+ const head=document.createElement("div");head.className="msghead";head.textContent=role==="user"?"Вы":"K-1";
+ const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;
+ body.append(head,bubble);wrap.append(avatar,body);$("messages").append(wrap);
+ if(saveIt){messages.push({role,content:text});persist()}
+ scrollBottom();return {wrap,bubble,body};
 }
-
-function render(){
-  renderList();
-  const c=active();
-  const box=$("messages");
-
-  if(!c||!c.messages.length){
-    $("welcome").hidden=false;
-    box.hidden=true;
-    box.innerHTML="";
-    return;
-  }
-
-  $("welcome").hidden=true;
-  box.hidden=false;
-  box.innerHTML="";
-  c.messages.forEach((m,i)=>box.append(renderMessage(m,i)));
-  $("content").scrollTop=$("content").scrollHeight;
-}
-
-function addMessage(role,text){
-  const c=active();
-  if(!c)return;
-
-  c.messages.push({role,text,time:now()});
-  c.updated=now();
-
-  if(role==="user"&&c.title==="Новый чат"){
-    c.title=text.replace(/\s+/g," ").slice(0,36)||"Новый чат";
-  }
-
-  save();
-  render();
-}
-
-function setStatus(text,ready=false){
-  $("statusText").textContent=text;
-  $("statusDot").classList.toggle("ready",ready);
-  $("modelSetting").textContent=ready?"Загружена и готова":"Загрузка или ожидание";
-}
-
-async function loadAI(){
-  if(engine)return engine;
-  if(enginePromise)return enginePromise;
-
-  if(!navigator.gpu){
-    $("gpuSetting").textContent="WebGPU недоступен";
-    $("gpuIcon").textContent="✕";
-    throw new Error("WebGPU не поддерживается этим браузером.");
-  }
-
-  enginePromise=(async()=>{
-    setStatus("Проверка видеокарты...");
-    $("gpuSetting").textContent="Доступен";
-    $("gpuIcon").textContent="✓";
-
-    const instance=await CreateMLCEngine(MODEL,{
-      initProgressCallback:(progress)=>{
-        const percent=Math.round((progress.progress||0)*100);
-        const message=progress.text||"Загрузка модели";
-        setStatus(`${message} ${percent}%`);
-        $("modelSetting").textContent=`Загрузка: ${percent}%`;
-      }
-    });
-
-    engine=instance;
-    setStatus("K-1 готов к работе",true);
-    return engine;
-  })();
-
-  try{
-    return await enginePromise;
-  }catch(error){
-    enginePromise=null;
-    setStatus("Ошибка загрузки");
-    throw error;
-  }
-}
-
-async function getReply(){
-  const c=active();
-  const ai=await loadAI();
-
-  const history=c.messages
-    .slice(-12)
-    .map(m=>({role:m.role,content:m.text}));
-
-  const result=await ai.chat.completions.create({
-    messages:[
-      {role:"system",content:SYSTEM_PROMPT},
-      ...history
-    ],
-    temperature:0.7,
-    max_tokens:512
-  });
-
-  return result.choices?.[0]?.message?.content||
-    "Модель не вернула текстовый ответ.";
-}
-
+function scrollBottom(){requestAnimationFrame(()=>$("content").scrollTop=$("content").scrollHeight)}
 function showTyping(){
-  const box=$("messages");
-  $("welcome").hidden=true;
-  box.hidden=false;
-
-  const el=document.createElement("div");
-  el.id="typing";
-  el.className="message assistant";
-  el.innerHTML=`
-    <div class="avatar">K</div>
-    <div class="msg-body">
-      <div class="msg-head"><b>K-1</b>думает...</div>
-      <div class="bubble"><div class="typing"><i></i><i></i><i></i></div></div>
-    </div>`;
-  box.append(el);
-  $("content").scrollTop=$("content").scrollHeight;
+ const x=addMessage("assistant","",false);
+ x.wrap.classList.add("aiworking");x.bubble.innerHTML='<div class="typing"><i></i><i></i><i></i></div>';
+ return x;
 }
-
-async function send(){
-  const text=$("prompt").value.trim();
-  const files=attachments.slice();
-
-  if((!text&&!files.length)||typing)return;
-
-  const message=text||"Расскажи о прикреплённых файлах.";
-  if(files.length){
-    addMessage("user",message+"\n\nВложения: "+files.join(", "));
-  }else{
-    addMessage("user",message);
+function showProgress(label,pct){
+ $("loadbox").hidden=false;$("loadlabel").textContent=label;
+ $("loadpercent").textContent=Math.round(pct)+"%";$("fill").style.width=Math.max(0,Math.min(100,pct))+"%";
+}
+async function diagnose(){
+ if(!navigator.gpu){$("diagnostic").textContent="WebGPU не поддерживается этим браузером.";return false}
+ try{
+  const adapter=await navigator.gpu.requestAdapter();
+  if(!adapter){$("diagnostic").textContent="GPU-адаптер не найден.";return false}
+  const device=await adapter.requestDevice();
+  device.lost.then(info=>{setStatus("GPU отключился");toast("GPU отключился: "+info.message)});
+  device.destroy();
+  $("diagnostic").textContent="WebGPU адаптер и устройство созданы. Это ещё не гарантирует стабильный запуск модели.";
+  return true;
+ }catch(e){$("diagnostic").textContent="Ошибка WebGPU: "+e.message;return false}
+}
+async function loadModel(){
+ if(engine)return true;if(loading)return false;
+ loading=true;setStatus("Проверка WebGPU...");
+ try{
+  const ok=await diagnose();if(!ok)throw Error("WebGPU недоступен или не смог создать устройство.");
+  setStatus("Загрузка движка...");
+  const {CreateMLCEngine}=await import("https://esm.run/@mlc-ai/web-llm");
+  setStatus("Загрузка модели...");
+  showProgress("Загрузка модели K-1...",0);
+  engine=await CreateMLCEngine(MODEL,{
+   initProgressCallback:p=>{
+    const pct=(p.progress||0)*100;
+    showProgress(p.text||"Загрузка модели...",pct);
+    setStatus("Загрузка модели "+Math.round(pct)+"%");
+   }
+  });
+  $("loadbox").hidden=true;setStatus("Модель готова",true);toast("K-1 готов к работе!");return true;
+ }catch(e){
+  engine=null;$("loadbox").hidden=true;setStatus("Не удалось запустить K-1");
+  toast("Ошибка запуска: "+e.message);
+  console.error(e);return false;
+ }finally{loading=false}
+}
+function updateAssistant(node,text,force=false){
+ const now=performance.now();
+ if(!force&&now-lastRender<45)return;
+ lastRender=now;node.bubble.textContent=text;scrollBottom();
+}
+async function sendMessage(text){
+ text=text.trim();if(!text||busy)return;
+ if(!currentId)newChat();
+ busy=true;$("send").disabled=true;
+ const c=chats.find(x=>x.id===currentId);
+ if(c&&c.title==="Новый чат"){c.title=text.slice(0,35);drawChats()}
+ addMessage("user",text);
+ $("input").value="";resizeInput();
+ const typing=showTyping();
+ const ready=await loadModel();
+ if(!ready){
+  typing.wrap.remove();messages.pop();persist();
+  addMessage("assistant","Не удалось запустить K-1. Проверь WebGPU и попробуй ещё раз через настройки. Если ошибка повторится, потребуется другой движок запуска.");
+  busy=false;$("send").disabled=false;return;
+ }
+ try{
+  const history=messages.map(m=>({role:m.role,content:m.content}));
+  const stream=await engine.chat.completions.create({
+   messages:[{role:"system",content:SYSTEM},...history],
+   temperature:.7,max_tokens:700,stream:true
+  });
+  typing.wrap.classList.remove("aiworking");
+  let answer="",lastUpdate=0;
+  for await(const chunk of stream){
+   const part=chunk.choices?.[0]?.delta?.content||"";
+   if(part){
+    answer+=part;
+    const now=performance.now();
+    if(now-lastUpdate>55){typing.bubble.textContent=answer;lastUpdate=now;scrollBottom()}
+   }
   }
-
-  $("prompt").value="";
-  $("prompt").style.height="auto";
-  attachments=[];
-  $("fileInput").value="";
-  updateSend();
-
-  typing=true;
-  updateSend();
-  showTyping();
-
-  try{
-    const answer=await getReply();
-    $("typing")?.remove();
-    addMessage("assistant",answer);
-  }catch(error){
-    $("typing")?.remove();
-    addMessage("assistant",
-      "Не удалось запустить K-1.\n\n"+
-      error.message+
-      "\n\nПроверь подключение к интернету, WebGPU и свободную память устройства."
-    );
-  }
-
-  typing=false;
-  updateSend();
+  typing.bubble.textContent=answer||"Не удалось получить ответ.";
+  messages.push({role:"assistant",content:answer});persist();
+  typing.wrap.animate([{opacity:.8,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:220});
+ }catch(e){
+  typing.wrap.remove();messages.pop();
+  addMessage("assistant","Ошибка генерации: "+e.message);
+  console.error(e);
+ }finally{
+  busy=false;$("send").disabled=false;$("input").focus();
+ }
 }
-
-function updateSend(){
-  $("send").disabled=
-    (! $("prompt").value.trim()&&!attachments.length)||typing;
-}
-
-function closeMenu(){
-  $("sidebar").classList.remove("open");
-}
-
-function downloadFile(name,data,type){
-  const blob=new Blob([data],{type});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=name;
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function downloadCurrentChat(){
-  const c=active();
-  if(!c)return;
-  const text=c.messages.map(m=>
-    (m.role==="user"?"Вы":"K-1")+":\n"+m.text
-  ).join("\n\n");
-  downloadFile("KaliAI_chat.txt",text,"text/plain;charset=utf-8");
-}
-
+function resizeInput(){const i=$("input");i.style.height="auto";i.style.height=Math.min(i.scrollHeight,130)+"px"}
+$("send").onclick=()=>sendMessage($("input").value);
+$("input").addEventListener("input",resizeInput);
+$("input").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage($("input").value)}});
 $("newChat").onclick=newChat;
-$("send").onclick=send;
-$("prompt").oninput=()=>{
-  $("prompt").style.height="auto";
-  $("prompt").style.height=Math.min($("prompt").scrollHeight,140)+"px";
-  updateSend();
-};
-$("prompt").onkeydown=e=>{
-  if(e.key==="Enter"&&!e.shiftKey){
-    e.preventDefault();
-    send();
-  }
-};
-
-$("search").oninput=renderList;
 $("menu").onclick=()=>$("sidebar").classList.toggle("open");
-
-$("settingsBtn").onclick=$("topSettings").onclick=()=>
-  $("overlay").classList.add("open");
-
-$("overlay").onclick=e=>{
-  if(e.target===$("overlay")||e.target.hasAttribute("data-close")){
-    $("overlay").classList.remove("open");
-  }
-};
-
-$("loadModel").onclick=async()=>{
-  $("overlay").classList.remove("open");
-  try{
-    await loadAI();
-    toast("K-1 готов!");
-  }catch(error){
-    toast(error.message);
-  }
-};
-
-$("attach").onclick=()=>$("fileInput").click();
-
-$("fileInput").onchange=e=>{
-  attachments.push(...Array.from(e.target.files).map(f=>f.name));
-  toast("Названия файлов добавлены");
-  updateSend();
-};
-
+$("settings").onclick=()=>$("modal").classList.add("open");
+$("close").onclick=()=>$("modal").classList.remove("open");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};
+$("loadModel").onclick=async()=>{await loadModel()};
+$("diagnose").onclick=diagnose;
+$("unload").onclick=()=>location.reload();
+$("clear").onclick=()=>{if(confirm("Удалить все сохранённые чаты?")){chats=[];save();newChat();toast("История очищена")}};
 $("export").onclick=()=>{
-  downloadFile(
-    "KaliAI_history.json",
-    JSON.stringify(chats,null,2),
-    "application/json"
-  );
-  toast("История экспортирована");
+ const blob=new Blob([JSON.stringify(chats,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="KaliAI_chats.json";a.click();URL.revokeObjectURL(a.href);
 };
-
-$("downloadChat").onclick=downloadCurrentChat;
-
-$("clearAll").onclick=()=>{
-  if(confirm("Удалить всю историю чатов?")){
-    chats=[];
-    const c={id:makeId(),title:"Новый чат",messages:[],updated:now()};
-    chats.push(c);
-    current=c.id;
-    save();
-    render();
-    $("overlay").classList.remove("open");
-  }
-};
-
-document.querySelectorAll(".suggestion").forEach(b=>{
-  b.onclick=()=>{
-    $("prompt").value=b.dataset.prompt;
-    updateSend();
-    send();
-  };
-});
-
-loadHistory();
+document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>sendMessage(b.dataset.prompt));
+if(chats.length){currentId=chats[0].id;openChat(currentId)}else newChat();
+drawChats();
+setStatus("Модель не загружена");
 </script>
 </body>
 </html>
