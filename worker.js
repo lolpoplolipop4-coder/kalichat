@@ -75,11 +75,11 @@ self.onmessage = async (event) => {
       });
 
       const output = await pipe(data.messages, {
-        max_new_tokens: 160,
+        max_new_tokens: 224,
         do_sample: true,
-        temperature: 0.35,
-        top_p: 0.85,
-        repetition_penalty: 1.12,
+        temperature: 0.25,
+        top_p: 0.9,
+        repetition_penalty: 1.08,
         streamer
       });
 

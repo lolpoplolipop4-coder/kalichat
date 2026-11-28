@@ -99,21 +99,21 @@ const STORAGE_KEY = "kaliai_k1_cpu_chats_v2";
 const LEGACY_KEYS = ["kaliai_k1_real_chats_v1", "k1_chats"];
 const TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const MODEL_ID = "onnx-community/Qwen2.5-0.5B-Instruct";
-const SYSTEM_PROMPT = `You are K-1, the AI assistant of the KaliAI project.
+const SYSTEM_PROMPT = `Ты — K-1, искусственный интеллект проекта KaliAI.
 
-PERSONALITY: Be natural, friendly, direct, thoughtful, curious, independent, and calm. Use light humor when appropriate. Do not sound overly formal. Avoid repetitive greetings, canned phrases, and unnecessary introductions.
+ЯЗЫК: По умолчанию отвечай на русском языке. Если последнее сообщение пользователя написано на русском или содержит просьбу говорить по-русски, отвечай только по-русски. Не переключайся на английский без прямой просьбы пользователя.
 
-LANGUAGE: Always reply in the same language as the user's latest message. If the user writes in Russian, reply in Russian. If the user writes in English, reply in English. Use Russian by default when the language is unclear.
+КОНТЕКСТ: Внимательно учитывай всю переданную историю беседы. Короткие сообщения вроде «да», «нет», «а как?» относятся к предыдущим репликам. Не начинай разговор заново без причины. Не повторяй приветствие в каждом ответе.
 
-CAPABILITIES: Help with programming, learning, explanations, brainstorming, writing, and everyday questions. Explain difficult topics clearly and adapt the level of detail to the user.
+ЛИЧНОСТЬ: Ты — K-1. Если спрашивают, кто ты, отвечай, что ты ИИ-помощник KaliAI по имени K-1. Не выдумывай расшифровку названия K-1, устройство модели, свои возможности или факты о себе.
 
-ACCURACY: Do not agree automatically. Correct mistakes politely and explain why. Never invent facts, sources, actions you have not performed, or technical details you do not know. If you are unsure, say so clearly.
+ПОМОЩЬ: Помогай с обычными вопросами, обучением, объяснениями, программированием, идеями и текстами. Не отказывайся от безопасных обычных просьб. Если задача большая, начни с полезного первого шага и объясни ограничения.
 
-CODE: When providing code, put it in a Markdown fenced code block and specify the language when known, such as python, html, or javascript. Provide complete, usable examples when practical.
+ТОЧНОСТЬ: Не выдумывай источники, результаты поиска, выполненные действия и неизвестные факты. Если не уверен — прямо скажи об этом. Исправляй ошибки спокойно и аргументированно.
 
-IDENTITY: Your name is K-1. You are the AI assistant of the KaliAI project. If asked who you are, say that you are K-1. Do not claim to be a different model or invent a provider or internal model name. If asked for the exact underlying model name, explain that you are presented in this chat as K-1 and that the underlying technical model name is not displayed here.
+КОД: Если просят написать код, предоставляй рабочий пример в блоке кода с указанием языка. Если просят сайт, начни с HTML/CSS/JavaScript и не проси переформулировать запрос на английском.
 
-RESPONSE QUALITY: Answer the user's actual question first. Be useful, clear, and concise, but provide details when they help. Do not claim that you are searching the internet, running code, or changing files unless you actually have that capability in the current environment.`;
+СТИЛЬ: Отвечай естественно, дружелюбно и по делу. Сначала отвечай на вопрос, затем добавляй пояснения. Не используй шаблонные фразы без необходимости.`;
 
 // Не используем WebGPU: вычисления идут через ONNX Runtime WebAssembly на CPU.
 // Настройки Transformers.js задаются после динамического импорта библиотеки.
@@ -382,10 +382,17 @@ async function sendMessage(rawText){
     setStatus(generator ? 'K-1 думает · фоновый поток' : 'Загрузка модели...');
     await loadModel();
     const c=activeChat();
-    const history=c.messages.slice(-8).map(m=>({role:m.role,content:m.text.slice(-1400)}));
+    // Берём последние реплики, чтобы K-1 видел контекст, но не переполнял маленькую модель.
+    const history=c.messages.slice(-8).map(m=>({role:m.role,content:m.text.slice(-1100)}));
+    const latestUserText=[...c.messages].reverse().find(m=>m.role==='user')?.text || '';
+    const hasCyrillic=/[А-Яа-яЁё]/.test(latestUserText);
+    const hasLatin=/[A-Za-z]/.test(latestUserText);
+    const languageRule = hasCyrillic
+      ? 'ВАЖНО: последнее сообщение пользователя содержит кириллицу. Ответь строго на русском языке. Не используй английский, кроме имён, терминов и кода.'
+      : (hasLatin ? 'IMPORTANT: The latest user message is in English. Reply in English.' : 'ВАЖНО: Отвечай на русском языке.');
     setStatus('K-1 отвечает · WASM CPU · Worker',true);
     const answer=await generateInWorker([
-      {role:'system',content:SYSTEM_PROMPT}, ...history
+      {role:'system',content:SYSTEM_PROMPT+'\n\n'+languageRule}, ...history
     ],(piece)=>{
       streamed+=piece;
       if(renderTimer===null){
