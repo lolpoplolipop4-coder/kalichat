@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
 <title>KaliAI K-1</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--side:#111113;--panel:#19191d;--yellow:#ffd32a;--text:#f5f5f5;--muted:#929297;--line:#ffffff18}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}body{height:100dvh;overflow:hidden}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}.app{height:100%;display:flex}.sidebar{width:260px;flex-shrink:0;background:var(--side);border-right:1px solid var(--line);padding:15px;display:flex;flex-direction:column;z-index:6}.brand{display:flex;align-items:center;gap:11px;padding:5px 5px 22px}.logo,.hero-logo{display:grid;place-items:center;background:linear-gradient(140deg,#ffe778,#eeb400);color:#171300;font-weight:1000}.logo{width:42px;height:42px;border-radius:13px;font-size:28px;box-shadow:0 5px 22px #ffd32a18}.brand-name{font-weight:950;letter-spacing:3px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px}.new-chat{background:var(--yellow);color:#171300;border:0;border-radius:12px;padding:12px;font-weight:850}.search{margin-top:13px;width:100%;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}.section{font-size:10px;color:#777;letter-spacing:2px;margin:22px 7px 9px}.chat-list{flex:1;overflow:auto;overscroll-behavior:contain}.chat-item{width:100%;padding:10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#bbb;text-align:left;margin:2px 0;display:flex;gap:9px}.chat-item.active{background:#292719;color:white;border-color:#ffd32a30}.chat-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.side-bottom{border-top:1px solid var(--line);padding-top:10px}.side-action{display:block;width:100%;padding:10px;text-align:left;border:0;background:transparent;color:#aaa;border-radius:9px}.side-action span{color:var(--yellow);margin-right:8px}.profile{display:flex;gap:10px;align-items:center;padding:12px 5px}.profile-icon{width:30px;height:30px;border-radius:10px;background:#302b18;color:var(--yellow);display:grid;place-items:center;font-weight:900}.profile small{display:block;color:var(--muted);font-size:10px}.main{flex:1;min-width:0;display:flex;flex-direction:column}.topbar{height:64px;flex-shrink:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px}.top-title{font-weight:850}.status{font-size:10px;color:var(--muted)}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#777;margin-right:6px}.status-dot.ready{background:#78dc83}.pill{font-size:10px;color:var(--yellow);border:1px solid #ffd32a40;padding:5px 9px;border-radius:30px}.icon-btn,.mobile-menu{background:transparent;color:#aaa;border:0;padding:9px}.mobile-menu{display:none}.content{flex:1;overflow:auto;overscroll-behavior:contain}.welcome{max-width:750px;margin:auto;text-align:center;padding:45px 20px}.hero-logo{width:70px;height:70px;border-radius:23px;margin:0 auto 22px;font-size:46px;box-shadow:0 12px 45px #ffd32a20;animation:float 5s ease-in-out infinite}.eyebrow{font-size:10px;color:var(--yellow);letter-spacing:4px;font-weight:900}h1{font-size:clamp(32px,5vw,47px);line-height:1.08;letter-spacing:-2px;margin:14px 0}h1 span{color:var(--yellow)}.welcome p{color:var(--muted);max-width:470px;margin:0 auto 28px;font-size:14px}.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;margin:auto}.suggestion{padding:14px;text-align:left;border-radius:14px;border:1px solid var(--line);background:#17171a;color:white;transition:transform .18s,border-color .18s}.suggestion:active{transform:scale(.985)}.suggestion b{display:block;font-size:12px}.suggestion small{display:block;color:var(--muted);margin-top:4px;font-size:11px}.suggestion i{float:right;color:var(--yellow);font-style:normal;font-size:19px}.messages{max-width:850px;margin:auto;padding:25px 22px;display:flex;flex-direction:column;gap:20px}.message{display:flex;gap:11px;animation:messageIn .22s ease-out both;contain:layout style}.message.user{flex-direction:row-reverse}.avatar{width:32px;height:32px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;font-weight:900}.assistant .avatar{background:linear-gradient(140deg,#ffe778,#eeb400);color:#171300}.user .avatar{background:#303035}.msg-body{max-width:min(720px,calc(100% - 43px));min-width:0}.msg-head{font-size:11px;color:var(--muted);margin-bottom:7px}.msg-head b{color:#ddd;margin-right:8px}.bubble{background:var(--panel);border:1px solid var(--line);border-radius:4px 15px 15px 15px;padding:12px 15px;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.55}.user .bubble{background:#2a271b;border-color:#ffd32a28;border-radius:15px 4px 15px 15px}.msg-actions{display:flex;gap:5px;margin-top:5px;opacity:.65}.user .msg-actions{justify-content:flex-end}.mini{border:0;background:transparent;color:#888;padding:4px 7px;font-size:11px}.composer-area{padding:12px 18px max(14px,env(safe-area-inset-bottom))}.composer{max-width:850px;margin:auto;background:#17171a;border:1px solid var(--line);border-radius:17px;padding:10px;transition:border-color .18s,box-shadow .18s}.composer:focus-within{border-color:#ffd32a70;box-shadow:0 0 0 3px #ffd32a0c}.composer.is-typing{border-color:#ffd32a90}textarea{display:block;width:100%;resize:none;max-height:140px;min-height:34px;background:transparent;border:0;outline:0;color:white;padding:5px 7px}textarea::placeholder{color:#777}.composer-tools{display:flex;align-items:center;justify-content:space-between}.tool{background:transparent;border:0;color:#999;padding:7px 9px;font-size:12px}.send{width:37px;height:37px;border:0;border-radius:11px;background:var(--yellow);color:#171300;font-weight:1000;font-size:20px;transition:transform .15s,opacity .15s}.send:active{transform:scale(.92)}.send:disabled{opacity:.35}.disclaimer{text-align:center;color:#666;font-size:10px;margin-top:9px}.load-panel{max-width:850px;margin:0 auto 10px;padding:0 22px}.load-card{background:#151518;border:1px solid var(--line);border-radius:12px;padding:11px 13px}.load-row{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#bbb;margin-bottom:8px}.progress{height:4px;background:#333;border-radius:8px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--yellow);transition:width .25s linear}.typing{display:flex;gap:5px;padding:7px 5px;align-items:center}.typing i{width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:dotBounce .85s infinite}.typing i:nth-child(2){animation-delay:.14s}.typing i:nth-child(3){animation-delay:.28s}.ai-working .avatar{animation:avatarPulse 1.6s ease-in-out infinite}.overlay{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}.overlay.open{display:flex}.modal{width:min(430px,100%);background:#18181b;border:1px solid var(--line);border-radius:18px;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{font-size:18px}.close{background:#29292d;color:white;border:0;border-radius:8px;padding:6px 11px}.setting{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.setting b{display:block;font-size:13px}.setting small{display:block;color:#888;font-size:11px}.modal-btn{width:100%;padding:11px;margin-top:10px;text-align:left;border-radius:10px;border:1px solid var(--line);background:#242428;color:white}.toast{position:fixed;bottom:100px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#29292d;border:1px solid var(--line);padding:10px 14px;border-radius:10px;z-index:30;font-size:12px;transition:opacity .18s,transform .18s}.toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes messageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes float{50%{transform:translateY(-5px)}}@keyframes dotBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}@keyframes avatarPulse{50%{box-shadow:0 0 0 5px #ffd32a18}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}@media(max-width:700px){.sidebar{position:fixed;inset:0 auto 0 0;width:min(285px,85vw);transform:translateX(-105%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block}.topbar{padding:0 12px;height:58px}.welcome{padding:30px 14px}.hero-logo{width:60px;height:60px;font-size:39px}h1{font-size:34px}.suggestions{grid-template-columns:1fr}.messages{padding:18px 11px}.composer-area{padding:8px 10px max(12px,env(safe-area-inset-bottom))}.load-panel{padding:0 11px}}
+.code-block{margin:12px 0;border:1px solid #ffffff20;border-radius:12px;overflow:hidden;background:#0d0d10;max-width:100%;white-space:normal}.code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;background:#222226;border-bottom:1px solid #ffffff14;color:#bcbcc2;font-size:11px}.code-language{font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#ffd32a}.code-copy{border:1px solid #ffffff20;border-radius:7px;background:#303036;color:#eee;padding:5px 9px;font-size:11px}.code-copy:active{transform:scale(.97)}.code-block pre{margin:0;padding:13px 14px;max-width:100%;overflow:auto;overscroll-behavior-x:contain;white-space:pre;font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.code-block pre code{font:inherit;white-space:pre}.inline-code{padding:2px 5px;border-radius:5px;background:#303036;color:#ffe27a;font: .92em ui-monospace,SFMono-Regular,Consolas,monospace;white-space:normal}.bubble:has(.code-block){white-space:normal}.bubble .code-block:first-child{margin-top:0}.bubble .code-block:last-child{margin-bottom:0}.hljs{background:transparent!important;padding:0!important}@keyframes messageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes float{50%{transform:translateY(-5px)}}@keyframes dotBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}@keyframes avatarPulse{50%{box-shadow:0 0 0 5px #ffd32a18}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}@media(max-width:700px){.sidebar{position:fixed;inset:0 auto 0 0;width:min(285px,85vw);transform:translateX(-105%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block}.topbar{padding:0 12px;height:58px}.welcome{padding:30px 14px}.hero-logo{width:60px;height:60px;font-size:39px}h1{font-size:34px}.suggestions{grid-template-columns:1fr}.messages{padding:18px 11px}.composer-area{padding:8px 10px max(12px,env(safe-area-inset-bottom))}.load-panel{padding:0 11px}}
 </style>
 </head>
 <body>
@@ -19,7 +21,7 @@
  <input class="search" id="search" placeholder="Поиск по чатам..." autocomplete="off">
  <div class="section">ИСТОРИЯ</div><div class="chat-list" id="chatList"></div>
  <div class="side-bottom">
-  <button class="side-action" id="settingsBtn"><span>⚙</span> Настройки и модель</button>
+  <button class="side-action" id="settingsBtn"><span>⚙</span> Настройки</button>
   <button class="side-action" id="exportBtn"><span>⇩</span> Экспорт чатов</button>
   <button class="side-action" id="clearBtn"><span>⌫</span> Очистить историю</button>
   <div class="profile"><div class="profile-icon">K</div><div><b>Пользователь</b><small>Локальный профиль</small></div></div>
@@ -39,7 +41,7 @@
  <div class="load-panel" id="loadPanel" hidden><div class="load-card"><div class="load-row"><span id="loadLabel">Подготовка модели...</span><span id="loadPercent">0%</span></div><div class="progress"><div class="progress-fill" id="progressFill"></div></div></div></div>
  <footer class="composer-area"><div class="composer" id="composer"><textarea id="prompt" rows="1" placeholder="Напиши сообщение для K-1..." aria-label="Сообщение"></textarea><div class="composer-tools"><div><button class="tool" id="attachBtn">＋ Текстовый файл</button><input type="file" id="fileInput" accept=".txt,.md,.csv,.json" hidden><span id="typingHint" style="font-size:10px;color:#777">Enter — отправить · Shift+Enter — перенос</span></div><button class="send" id="send" disabled aria-label="Отправить">↑</button></div></div><div class="disclaimer">KaliAI K-1 · Локальная модель · Для первого запуска потребуется скачать модель (~0,5 ГБ)</div></footer>
 </main></div>
-<div class="overlay" id="overlay"><div class="modal"><div class="modal-head"><h2>Настройки KaliAI</h2><button class="close" data-close>×</button></div><div class="setting"><div><b>Модель K-1</b><small id="modelSetting">Не загружена</small></div><span class="pill">QWEN 0.5B</span></div><div class="setting"><div><b>Движок</b><small>ONNX Runtime · WASM CPU (без WebGPU)</small></div><span id="engineIcon">CPU</span></div><button class="modal-btn" id="loadModelBtn">▶ Загрузить / проверить модель</button><button class="modal-btn" id="downloadChatBtn">⇩ Скачать текущий чат</button><button class="modal-btn" id="closeSettingsBtn">Закрыть настройки</button><p style="color:#888;font-size:11px;line-height:1.5">Модель загружается с Hugging Face и кэшируется браузером. Вычисления идут на процессоре, поэтому ответы могут быть медленнее, чем на мощном компьютере.</p></div></div>
+<div class="overlay" id="overlay"><div class="modal"><div class="modal-head"><h2>Настройки KaliAI</h2><button class="close" data-close>×</button></div><div class="setting"><div><b>K-1</b><small id="modelSetting">Не загружена</small></div><span class="pill">K-1</span></div><div class="setting"><div><b>Движок</b><small>ONNX Runtime · WASM CPU (без WebGPU)</small></div><span id="engineIcon">CPU</span></div><button class="modal-btn" id="loadModelBtn">▶ Загрузить / проверить модель</button><button class="modal-btn" id="downloadChatBtn">⇩ Скачать текущий чат</button><button class="modal-btn" id="closeSettingsBtn">Закрыть настройки</button><p style="color:#888;font-size:11px;line-height:1.5">Модель загружается с Hugging Face и кэшируется браузером. Вычисления идут на процессоре, поэтому ответы могут быть медленнее, чем на мощном компьютере.</p></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script type="module">
 const $ = id => document.getElementById(id);
@@ -47,7 +49,7 @@ const STORAGE_KEY = "kaliai_k1_cpu_chats_v2";
 const LEGACY_KEYS = ["kaliai_k1_real_chats_v1", "k1_chats"];
 const TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const MODEL_ID = "onnx-community/Qwen2.5-0.5B-Instruct";
-const SYSTEM_PROMPT = "Ты K-1 — искусственный интеллект проекта KaliAI. Твой характер дружелюбный, умный, спокойный и самостоятельный. Отвечай на русском языке, если пользователь не просит другой язык. Объясняй сложные вещи понятными словами. Не выдумывай факты, если не знаешь ответа. Помогай с программированием, обучением, идеями и повседневными задачами.";
+const SYSTEM_PROMPT = "Ты — K-1, интеллектуальный помощник проекта KaliAI. Общайся естественно, дружелюбно и прямо, как внимательный собеседник: будь умным, спокойным, любознательным, самостоятельным и используй лёгкий уместный юмор. Не будь чрезмерно официальным, не начинай каждый ответ с приветствия и не повторяй шаблонные фразы. Отвечай на языке пользователя, по умолчанию на русском. Объясняй сложное понятными словами. Помогай с программированием, обучением, идеями и повседневными задачами. Не соглашайся автоматически: спокойно исправляй ошибки и объясняй причины. Не выдумывай факты, источники, выполненные действия или технические сведения. Когда пишешь программный код, оформляй его отдельным блоком Markdown с тремя обратными кавычками и указывай язык, если он известен (например, python, html или javascript). Называй себя K-1. Не называй поставщика или внутреннее название базовой модели и не придумывай вместо них другое название. Если спрашивают, кто ты, отвечай, что ты K-1 — искусственный интеллект проекта KaliAI. Если спрашивают точное название внутренней модели, честно скажи, что в чате ты представлен как K-1, а техническое название внутренней модели здесь не отображается.";
 
 // Не используем WebGPU: вычисления идут через ONNX Runtime WebAssembly на CPU.
 // Настройки Transformers.js задаются после динамического импорта библиотеки.
@@ -113,15 +115,73 @@ function renderChatList(){
     b.append(icon,name); b.onclick=()=>openChat(c.id); list.append(b);
   });
 }
+async function copyText(value){
+  if(navigator.clipboard && window.isSecureContext){
+    try{ await navigator.clipboard.writeText(value); return; }catch{}
+  }
+  const field=document.createElement("textarea");
+  field.value=value; field.setAttribute("readonly","");
+  field.style.position="fixed"; field.style.opacity="0"; field.style.pointerEvents="none";
+  document.body.append(field); field.select();
+  const ok=document.execCommand("copy"); field.remove();
+  if(!ok) throw new Error("Копирование недоступно");
+}
+function appendTextWithInlineCode(parent,text){
+  const re=/`([^`\n]+)`/g; let last=0,match;
+  while((match=re.exec(text))){
+    if(match.index>last) parent.append(document.createTextNode(text.slice(last,match.index)));
+    const code=document.createElement("code"); code.className="inline-code"; code.textContent=match[1]; parent.append(code);
+    last=re.lastIndex;
+  }
+  if(last<text.length) parent.append(document.createTextNode(text.slice(last)));
+}
+function renderRichText(container,text,streaming=false){
+  container.replaceChildren();
+  let cursor=0;
+  while(cursor<text.length){
+    const open=text.indexOf("```",cursor);
+    if(open<0){ appendTextWithInlineCode(container,text.slice(cursor)); break; }
+    appendTextWithInlineCode(container,text.slice(cursor,open));
+    const lineEnd=text.indexOf("\n",open+3);
+    if(lineEnd<0){ appendTextWithInlineCode(container,text.slice(open)); break; }
+    const language=(text.slice(open+3,lineEnd).trim().split(/\s+/)[0]||"").toLowerCase();
+    const codeStart=lineEnd+1;
+    const close=text.indexOf("```",codeStart);
+    const complete=close>=0;
+    const codeText=text.slice(codeStart,complete?close:text.length);
+    const block=document.createElement("div"); block.className="code-block";
+    const header=document.createElement("div"); header.className="code-head";
+    const label=document.createElement("span"); label.className="code-language"; label.textContent=language||"Код";
+    const copy=document.createElement("button"); copy.className="code-copy"; copy.type="button"; copy.textContent="Копировать";
+    copy.addEventListener("click",async()=>{
+      try{await copyText(codeText);copy.textContent="Скопировано ✓";showToast("Код скопирован");}
+      catch{showToast("Не удалось скопировать код");}
+      setTimeout(()=>{if(copy.isConnected)copy.textContent="Копировать";},1500);
+    });
+    header.append(label,copy);
+    const pre=document.createElement("pre"); const code=document.createElement("code");
+    if(language) code.className="language-"+language;
+    if(window.hljs && complete && language && window.hljs.getLanguage(language)){
+      code.innerHTML=window.hljs.highlight(codeText,{language,ignoreIllegals:true}).value;
+    }else{
+      code.textContent=codeText;
+    }
+    pre.append(code); block.append(header,pre); container.append(block);
+    if(!complete){ cursor=text.length; break; }
+    cursor=close+3;
+    if(cursor<text.length && text[cursor]==="\n") cursor++;
+  }
+  if(text.length===0) container.textContent="";
+}
 function renderOneMessage(m){
   const row = document.createElement("article"); row.className="message "+(m.role === "user" ? "user" : "assistant");
   const av = document.createElement("div"); av.className="avatar"; av.textContent=m.role === "user" ? "Я" : "K";
   const body = document.createElement("div"); body.className="msg-body";
   const head = document.createElement("div"); head.className="msg-head";
   const strong=document.createElement("b"); strong.textContent=m.role === "user" ? "Вы" : "K-1"; head.append(strong, document.createTextNode(m.time ? " · "+new Date(m.time).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}) : ""));
-  const bubble=document.createElement("div"); bubble.className="bubble"; bubble.textContent=m.text;
+  const bubble=document.createElement("div"); bubble.className="bubble"; renderRichText(bubble,m.text);
   const actions=document.createElement("div"); actions.className="msg-actions";
-  const copy=document.createElement("button"); copy.className="mini"; copy.textContent="Копировать"; copy.onclick=async()=>{try{await navigator.clipboard.writeText(m.text);showToast("Скопировано")}catch{showToast("Копирование недоступно")}};
+  const copy=document.createElement("button"); copy.className="mini"; copy.textContent="Копировать"; copy.onclick=async()=>{try{await copyText(m.text);showToast("Скопировано")}catch{showToast("Копирование недоступно")}};
   actions.append(copy); body.append(head,bubble,actions); row.append(av,body); return row;
 }
 function renderMessages(){
@@ -224,7 +284,7 @@ async function sendMessage(rawText){
         streamed+=piece;
         if(!framePending){
           framePending=true;
-          requestAnimationFrame(()=>{typing.bubble.textContent=streamed; framePending=false; scrollToBottom();});
+          requestAnimationFrame(()=>{renderRichText(typing.bubble,streamed,true); framePending=false; scrollToBottom();});
         }
       }
     });
@@ -242,7 +302,7 @@ async function sendMessage(rawText){
     });
     const finalText=streamed.trim() || getGeneratedContent(output).trim() || "Не удалось получить текстовый ответ.";
     typing.row.classList.remove("ai-working");
-    typing.bubble.textContent=finalText;
+    renderRichText(typing.bubble,finalText);
     const headStrong=typing.head.querySelector("b");
     typing.head.textContent=""; typing.head.append(headStrong,document.createTextNode(" · ответ готов"));
     c.messages.push({role:"assistant",text:finalText,time:Date.now()}); c.updated=Date.now(); saveChats(); renderChatList();
