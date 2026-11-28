@@ -1,26 +1,23 @@
-import { pipeline, env } from
-  "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
-
-env.allowRemoteModels = true;
-env.allowLocalModels = false;
-env.useBrowserCache = true;
-
 let generator = null;
 let loading = false;
 let generating = false;
+let pipeline = null;
+let TextStreamer = null;
 
 const MODELS = {
   qwen3: {
-    id: id: "onnx-community/Qwen3-4B-ONNX",,
-    dtype: "q4f16",
+    id: "onnx-community/Qwen3-4B-ONNX",
+    revision: "21d7994e6b4736786dce45b3eef15dd58304e4b3",
     device: "webgpu",
+    dtype: "q4f16",
+    externalData: 2,
     name: "Qwen3-4B"
   },
 
   qwen25: {
     id: "onnx-community/Qwen2.5-0.5B-Instruct",
-    dtype: "q4",
-    device: "webgpu",
+    device: "wasm",
+    dtype: "q8",
     name: "Qwen2.5-0.5B"
   }
 };
@@ -33,6 +30,32 @@ function sendError(error) {
   send("error", {
     message: error?.message || String(error)
   });
+}
+
+async function loadLibrary() {
+  if (pipeline && TextStreamer) return;
+
+  send("status", {
+    message: "Подключаем библиотеку Transformers.js..."
+  });
+
+  const library = await import(
+    "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1"
+  );
+
+  pipeline = library.pipeline;
+  TextStreamer = library.TextStreamer;
+
+  if (!pipeline || !TextStreamer) {
+    throw new Error("Не удалось подключить Transformers.js.");
+  }
+
+  library.env.allowRemoteModels = true;
+  library.env.allowLocalModels = false;
+  library.env.useBrowserCache = true;
+
+  library.env.backends.onnx.wasm.numThreads = 1;
+  library.env.backends.onnx.wasm.proxy = false;
 }
 
 async function initialize(modelKey) {
@@ -49,46 +72,74 @@ async function initialize(modelKey) {
     }
 
     send("status", {
-      message: "Проверяем поддержку WebGPU..."
+      message: "Подготавливаем " + config.name + "..."
     });
 
-    if (!self.navigator?.gpu) {
-      throw new Error(
-        "WebGPU недоступен. Попробуй Chrome с поддержкой WebGPU или выбери другое устройство."
-      );
+    await loadLibrary();
+
+    if (config.device === "webgpu") {
+      if (!self.navigator?.gpu) {
+        throw new Error(
+          "WebGPU не поддерживается этим браузером."
+        );
+      }
+
+      const adapter = await self.navigator.gpu.requestAdapter();
+
+      if (!adapter) {
+        throw new Error(
+          "Не удалось получить WebGPU-адаптер."
+        );
+      }
+
+      send("status", {
+        message: "WebGPU доступен. Начинаем загрузку Qwen3-4B..."
+      });
     }
 
-    const adapter = await self.navigator.gpu.requestAdapter();
+    const options = {
+      device: config.device,
+      dtype: config.dtype,
 
-    if (!adapter) {
-      throw new Error(
-        "Не удалось получить WebGPU-адаптер. Возможно, устройство не поддерживает запуск модели."
-      );
+      progress_callback: (info) => {
+        if (info.status === "progress_total") {
+          send("progress", {
+            progress: Math.round(info.progress || 0),
+            file: "Общая загрузка модели"
+          });
+        }
+
+        if (info.status === "progress") {
+          send("progress", {
+            progress: Math.round(info.progress || 0),
+            file: info.file || "Файл модели"
+          });
+        }
+
+        if (info.status === "initiate") {
+          send("status", {
+            message: "Загрузка: " + (info.file || "файл модели")
+          });
+        }
+      }
+    };
+
+    if (config.revision) {
+      options.revision = config.revision;
+    }
+
+    if (config.externalData) {
+      options.use_external_data_format = config.externalData;
     }
 
     send("status", {
-      message: "WebGPU доступен. Загружаем " + config.name + "..."
+      message: "Загружаем файлы нейросети. Это может занять время..."
     });
 
     generator = await pipeline(
       "text-generation",
       config.id,
-      {
-        device: config.device,
-        dtype: config.dtype,
-        progress_callback: (progress) => {
-          if (progress.status === "progress") {
-            send("progress", {
-              progress: progress.progress || 0,
-              file: progress.file || "Файл модели"
-            });
-          } else {
-            send("status", {
-              message: progress.status || "Подготовка модели..."
-            });
-          }
-        }
-      }
+      options
     );
 
     send("progress", {
@@ -101,7 +152,9 @@ async function initialize(modelKey) {
     });
 
   } catch (error) {
+    generator = null;
     sendError(error);
+
   } finally {
     loading = false;
   }
@@ -109,7 +162,7 @@ async function initialize(modelKey) {
 
 async function generate(messages) {
   if (!generator) {
-    sendError(new Error("Модель ещё не загружена."));
+    sendError(new Error("Сначала загрузи модель."));
     return;
   }
 
@@ -123,37 +176,41 @@ async function generate(messages) {
         role: "system",
         content:
           "Ты K-1 — искусственный интеллект KaliAI. " +
-          "Отвечай на русском языке, если пользователь не просит другой язык. " +
-          "Будь полезным, точным и дружелюбным. " +
-          "Если не знаешь ответ, честно скажи об этом. " +
-          "Объясняй сложные вещи понятным языком."
+          "Ты универсальный помощник. " +
+          "Отвечай на русском языке, если пользователь не попросил другой язык. " +
+          "Будь дружелюбным, точным и полезным. " +
+          "Не выдумывай факты. " +
+          "Объясняй сложные вещи простыми словами."
       },
       ...messages
     ];
 
-    const result = await generator(conversation, {
+    const streamer = new TextStreamer(generator.tokenizer, {
+      skip_prompt: true,
+      skip_special_tokens: true,
+
+      callback_function: (text) => {
+        if (text) {
+          send("token", { text });
+        }
+      }
+    });
+
+    await generator(conversation, {
       max_new_tokens: 256,
       temperature: 0.7,
       top_p: 0.8,
       top_k: 20,
       repetition_penalty: 1.05,
-      do_sample: true
+      do_sample: true,
+      streamer
     });
 
-    const answer =
-      result?.[0]?.generated_text?.at(-1)?.content ||
-      result?.[0]?.generated_text ||
-      "";
-
-    const text = typeof answer === "string"
-      ? answer
-      : JSON.stringify(answer);
-
-    send("token", { text });
-    send("complete", { text });
+    send("complete");
 
   } catch (error) {
     sendError(error);
+
   } finally {
     generating = false;
   }
@@ -162,11 +219,22 @@ async function generate(messages) {
 self.onmessage = async (event) => {
   const data = event.data || {};
 
-  if (data.type === "init") {
-    await initialize(data.model);
-  }
+  try {
+    if (data.type === "init") {
+      await initialize(data.model);
+    }
 
-  if (data.type === "generate") {
-    await generate(data.messages || []);
+    if (data.type === "generate") {
+      await generate(data.messages || []);
+    }
+
+  } catch (error) {
+    sendError(error);
   }
+};
+
+self.onerror = (event) => {
+  sendError(new Error(
+    event.message || "Внутренняя ошибка Worker."
+  ));
 };
